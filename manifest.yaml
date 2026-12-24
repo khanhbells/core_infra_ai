@@ -1,0 +1,28 @@
+# Khai báo các module thuộc lõi core_infra_ai (v0.1.0)
+# Thiết kế tối giản cho Phase 1 — tách rõ Core (tái sử dụng) khỏi Project Overlay.
+
+version: "0.1.0"
+target_dir: ".agents"
+
+modules:
+  core:
+    description: "Bộ khung stack-agnostic dùng chung cho mọi dự án"
+    copy:
+      - from: "core/skills"
+        to: ".agents/skills"
+        disclosure: "progressive"   # Antigravity chỉ nạp name + description lúc khởi động
+      - from: "core/workflows"
+        to: ".agents/workflows"
+        disclosure: "on-demand"     # Chỉ đọc khi cần chạy quy trình tương ứng
+      - from: "core/templates"
+        to: ".agents/templates"
+        disclosure: "on-demand"     # Chỉ đọc khi cần tạo Spec / Plan / ADR / Review
+      - from: "core/precedence.md"
+        to: ".agents/precedence.md"
+        disclosure: "on-demand"
+
+project_owned_files:
+  # Không bao giờ bị script sync ghi đè — thuộc quyền kiểm soát riêng của từng dự án
+  - "AGENTS.md"
+  - "docs/**"
+  - ".env*"

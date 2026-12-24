@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Đồng bộ bộ khung Core (v0.1.0) sang thư mục `.agents/` của dự án đích.
+# Không bao giờ ghi đè AGENTS.md hay docs/ thuộc Project Overlay.
+
+CORE_VERSION="0.1.0"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CORE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+if [[ $# -ne 1 ]]; then
+  echo "Cách dùng: $0 <duong-dan-du-an-dich>" >&2
+  exit 1
+fi
+
+TARGET_DIR="$(cd "$1" && pwd)"
+
+if [[ "${TARGET_DIR}" == "${CORE_ROOT}" ]]; then
+  echo "Lỗi: Không thể sync vào chính thư mục core_infra_ai." >&2
+  exit 1
+fi
+
+DEST="${TARGET_DIR}/.agents"
+mkdir -p "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates"
+
+# Xóa bản sync cũ của đúng 3 thư mục do Core quản lý để tránh file mồ côi
+rm -rf "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates"
+mkdir -p "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates"
+
+cp -R "${CORE_ROOT}/core/skills/." "${DEST}/skills/"
+cp -R "${CORE_ROOT}/core/workflows/." "${DEST}/workflows/"
+cp -R "${CORE_ROOT}/core/templates/." "${DEST}/templates/"
+cp "${CORE_ROOT}/core/precedence.md" "${DEST}/precedence.md"
+
+SYNCED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+cat > "${DEST}/.ai-core-sync.json" <<EOF
+{
+  "source": "core_infra_ai",
+  "version": "${CORE_VERSION}",
+  "syncedAt": "${SYNCED_AT}",
+  "modules": ["skills", "workflows", "templates", "precedence"]
+}
+EOF
+
+echo "✅ Đã đồng bộ core_infra_ai v${CORE_VERSION} -> ${DEST}"
+echo "   - Skills:     .agents/skills/ (Antigravity auto-discovery / Progressive Disclosure)"
+echo "   - Workflows:  .agents/workflows/ (On-demand)"
+echo "   - Templates:  .agents/templates/ (On-demand)"
+echo "   - Precedence: .agents/precedence.md"

@@ -1,0 +1,37 @@
+# AGENTS.md — <Tên Dự Án>
+
+> Giữ file này **< 100 dòng**. Chỉ đặt bản đồ điều hướng, lệnh chính xác và các ràng buộc sống còn; tài liệu dài đặt trong `docs/` và nạp theo nhu cầu.
+
+## Tổng quan
+- **Sản phẩm:** <Mô tả 1 câu>
+- **Kiến trúc:** <Tech stack & cấu trúc thư mục chính>
+- **Tài liệu nguồn sự thật:**
+  - Spec nghiệp vụ: `docs/specs/`
+  - Kiến trúc & Thuật ngữ (Phase 2+): `docs/architecture.md`, `docs/glossary.md`, `docs/adr/`
+  - Bộ quy trình & templates từ Core: `.agents/workflows/`, `.agents/templates/`, `.agents/precedence.md`
+
+## Thứ tự ưu tiên khi mâu thuẫn (Precedence T0 → T3)
+- **T0:** Yêu cầu trực tiếp của người dùng trong phiên *(trừ ràng buộc bảo mật)*
+- **T1:** `AGENTS.md` (file này)
+- **T2:** `docs/specs/` & `docs/adr/`
+- **T3:** `.agents/skills/` & `.agents/workflows/`
+
+## Lệnh bắt buộc (chạy chính xác)
+- Cài đặt: `<install command>`
+- Chạy dev: `<dev command>`
+- Lint & Format: `<lint command>`
+- Typecheck: `<typecheck command>`
+- Unit Test: `<test command>`
+- Build: `<build command>`
+- **Kiểm tra tổng trước khi bàn giao:** `<check:all command>`
+
+## Quy trình làm việc mặc định
+1. **Đọc trước khi sửa:** Kiểm tra `docs/specs/` trước khi code. Nếu còn mơ hồ ảnh hưởng nghiệp vụ/DB/UX → kích hoạt skill `spec-writing` và hỏi lại 3–5 câu trước khi code.
+2. **Thay đổi tối thiểu & đúng phạm vi:** Không refactor phần không liên quan.
+3. **Tự kiểm chứng bắt buộc:** Chạy lệnh kiểm tra tổng xanh 100% trước khi báo hoàn thành.
+4. **Báo cáo trung thực:** Ghi rõ lệnh đã chạy, kết quả và phần chưa kiểm chứng được.
+
+## Ràng buộc nghiệp vụ & kỹ thuật KHÔNG ĐƯỢC PHÁ VỠ
+- <Ràng buộc 1 — ví dụ: tiền tệ số nguyên, múi giờ UTC...>
+- <Ràng buộc 2 — ví dụ: bất biến dữ liệu lịch sử / snapshot...>
+- <Ràng buộc 3 — ví dụ: bảo mật, validation server-side, không commit `.env`...>

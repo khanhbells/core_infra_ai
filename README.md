@@ -1,0 +1,45 @@
+# core_infra_ai
+
+Bộ khung hạ tầng AI tái sử dụng (Core AI Infrastructure Framework) dành cho các dự án Vibe Coding, ưu tiên chuẩn mở (`AGENTS.md`, `SKILL.md`, Hooks, MCP) và Antigravity.
+
+## Nguyên tắc
+1. **Deterministic trước, Prompt sau:** Linter / Typecheck / Hooks / Tests trước quy tắc bằng chữ.
+2. **Progressive Disclosure:** Chỉ nạp luôn `AGENTS.md` gọn nhẹ; `SKILL.md` chỉ nạp metadata (`name`, `description`) lúc khởi động; `workflows/` và `templates/` nạp theo nhu cầu (on-demand).
+3. **Tách biệt Core và Project Overlay:** `core_infra_ai` chỉ chứa quy trình, khuôn mẫu và kỹ năng tái sử dụng; đặc thù từng dự án (`AGENTS.md`, `docs/specs/`, `docs/glossary.md`, `docs/adr/`) sống riêng trong repo dự án đó.
+4. **Dogfooding trước khi đóng gói:** Mọi thành phần đều được kiểm chứng thực tế trên dự án chuột bạch (`ordering_at_table`).
+
+## Cấu trúc hiện tại (`v0.1.0`)
+
+```text
+core_infra_ai/
+├── README.md
+├── CHANGELOG.md
+├── manifest.yaml                 # Khai báo các module lõi & cơ chế disclosure
+├── pain-points.md                # Sổ tay thu thập lỗi AI thực tế để nâng cấp Core
+├── core/
+│   ├── AGENTS.template.md        # Mẫu AGENTS.md < 100 dòng cho dự án mới
+│   ├── precedence.md             # Bảng thứ tự ưu tiên 4 tầng (T0 → T3)
+│   ├── templates/                # 4 khuôn chuẩn (feature-spec, implementation-plan, adr, code-review)
+│   ├── workflows/                # 4 quy trình (plan-feature, implement, debug-root-cause, review-pr)
+│   └── skills/                   # 3 skills chuẩn mở SKILL.md (spec-writing, systematic-debug, code-review)
+├── scripts/
+│   └── sync-to-project.sh        # Đồng bộ core/ sang <project>/.agents/
+└── docs/                         # Cẩm nang & Lộ trình xây dựng
+```
+
+## Cách đồng bộ vào một dự án (hoặc Workspace Wrapper)
+
+```bash
+# Đồng bộ vào thư mục workspace bọc ngoài (giữ repo code 100% thuần code)
+./scripts/sync-to-project.sh ..
+
+# Hoặc đồng bộ trực tiếp vào thư mục gốc của 1 dự án cụ thể
+./scripts/sync-to-project.sh /path/to/target-project
+```
+
+Script sẽ đồng bộ `skills/`, `workflows/`, `templates/`, `precedence.md` vào `<target>/.agents/` và tạo file dấu vết `.agents/.ai-core-sync.json`, tuyệt đối không ghi đè `AGENTS.md` hay `docs/` của dự án đích.
+
+## Trạng thái lộ trình
+- **Phase 0 (Hoàn thành):** Dựng nền móng kiểm chứng tự động (`pnpm check:all`) và `AGENTS.md` cho `ordering_at_table`.
+- **Phase 1 (Hoàn thành v0.1.0):** Đóng gói Templates, Workflows, Precedence 4 tầng, 3 Skills đầu tiên và script sync sang `ordering_at_table`.
+- **Phase 2 (Tiếp theo):** Tri thức nghiệp vụ & Ngôn ngữ chung (`docs/architecture.md`, `docs/glossary.md`, `docs/contracts/`, `docs/adr/`, `docs/gotchas.md`).

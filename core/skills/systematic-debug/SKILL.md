@@ -1,0 +1,45 @@
+---
+name: systematic-debug
+description: >-
+  Investigates bugs, runtime errors, failing tests, or unexpected behavior using
+  a disciplined reproduce -> hypothesize -> prove -> minimal-fix -> regression-test
+  loop. Use whenever the user reports a bug, pastes a stacktrace or failing test,
+  or asks "tại sao lỗi...", "debug giúp...", "sửa lỗi...", "investigate bug...".
+  Do not guess or apply trial-and-error patches before proving the root cause.
+---
+
+# Skill: Systematic Debug (Gỡ lỗi tận gốc)
+
+Mục tiêu là **chứng minh nguyên nhân gốc (`file:line`)** rồi mới sửa tối thiểu và khóa chặt bằng regression test — tuyệt đối không "đoán rồi sửa thử nhiều lần".
+
+## Quy trình thực hiện
+
+1. **Tái hiện lỗi trước (Reproduce):**
+   - Đọc nguyên văn thông báo lỗi, stacktrace, điều kiện đầu vào và lệnh vừa chạy.
+   - Chạy lại đúng lệnh/test tối giản để xác nhận lỗi tái hiện được.
+   - Tham khảo thêm chi tiết tại `.agents/workflows/debug-root-cause.md` (nếu có).
+
+2. **Đọc luồng dữ liệu thật & Đặt giả thuyết (Hypothesize):**
+   - Lần theo code thật từ điểm vào (request/UI/function input) → validation → domain logic → DB/output.
+   - Đưa ra **1–3 giả thuyết** có căn cứ và sắp theo xác suất cao → thấp.
+   - Chưa sửa code ở bước này.
+
+3. **Chứng minh nguyên nhân gốc (Prove):**
+   - Kiểm tra từng giả thuyết bằng bằng chứng cụ thể (đọc toàn bộ hàm liên quan, kiểm tra type/schema/constraint, chạy test cô lập hoặc lệnh kiểm tra nhỏ).
+   - Chỉ kết luận root cause khi chỉ rõ được **`file:line`**, **cơ chế gây lỗi**, và **điều kiện kích hoạt**.
+
+4. **Viết Regression Test → Sửa gốc tối thiểu (Fix & Lock):**
+   - Viết trước **1 test case tái hiện đúng bug** và chạy xác nhận nó **FAIL** với đúng triệu chứng.
+   - Sửa đúng nguyên nhân gốc với thay đổi nhỏ nhất:
+     - Không nuốt lỗi bằng `catch` rỗng.
+     - Không né lỗi type bằng `any` hoặc tắt rule linter.
+   - Chạy lại regression test (phải **PASS**) và chạy lệnh kiểm tra tổng trong `AGENTS.md` (vd: `pnpm check:all`).
+
+5. **Đóng vòng phòng ngừa (Prevent Recurrence):**
+   - Báo cáo ngắn gọn: **Root cause (`file:line`) → Fix tối thiểu → Test đã thêm → Kết quả `check:all`**.
+   - Nếu đây là lỗi lặp lại do thiếu quy ước hoặc AI hiểu nhầm, đề xuất ghi 1 dòng vào `pain-points.md` (hoặc nâng thành lint rule / DB constraint).
+
+## Tiêu chí tự kiểm tra (Self-Check)
+- [ ] Đã chứng minh root cause tại `file:line` trước khi sửa code?
+- [ ] Có regression test fail trước khi sửa và pass sau khi sửa?
+- [ ] Đã chạy xanh toàn bộ lệnh verify trong `AGENTS.md`?

@@ -1,0 +1,36 @@
+# Workflow: Implement (Triển khai theo Spec & Plan)
+
+> **Mục tiêu:** Triển khai đúng phạm vi `AC-1..AC-n` với thay đổi tối thiểu, sạch sẽ và tự kiểm chứng xanh 100% trước khi bàn giao.
+
+---
+
+## Điều kiện đầu vào
+- Có Feature Spec (`AC-1..AC-n`) và Implementation Plan đã chốt (hoặc yêu cầu bugfix/task nhỏ đã rõ ràng 100%).
+
+## Các bước bắt buộc
+
+### Bước 1 — Khóa phạm vi & Đọc code liên quan
+1. Đọc lại `AGENTS.md`, spec liên quan và đúng các file cần sửa.
+2. Kiểm tra `packages/shared` (hoặc module dùng chung của dự án) để tái sử dụng types, constants, validation schemas — không sao chép trùng lặp.
+
+### Bước 2 — Triển khai theo trình tự an toàn
+1. **Shared contract / schema trước** (types, Zod validation, constants).
+2. **Domain / Backend logic + DB** (tuân thủ mọi ràng buộc trong `AGENTS.md`: tiền tệ, snapshot, transaction/index, auth/validation ở server).
+3. **Frontend / UI** (nếu thuộc phạm vi spec).
+4. **Quy tắc dừng khi gặp mơ hồ:** Nếu trong lúc code phát hiện lỗ hổng hoặc mâu thuẫn trong Spec → **dừng lại hỏi người dùng**, không tự ý đổi nghiệp vụ.
+
+### Bước 3 — Viết test gắn với `AC-1..AC-n`
+1. Viết unit / integration test phủ cả **luồng chính (happy path)** lẫn **edge cases / lỗi** đã nêu trong Spec.
+2. Không viết test hình thức; mỗi test phải bảo vệ một hành vi hoặc ràng buộc thực tế.
+
+### Bước 4 — Tự kiểm chứng bắt buộc (Verification Gate)
+1. Chạy lệnh kiểm tra tổng của dự án trong `AGENTS.md` (ví dụ: `pnpm check:all` gồm `lint + typecheck + test + build`).
+2. Nếu có lỗi → đọc kỹ thông báo lỗi, sửa triệt để và chạy lại đến khi **xanh 100%**.
+3. Kiểm tra `git status` và `git diff` để đảm bảo:
+   - Không sửa lan sang file ngoài phạm vi.
+   - Không để sót `console.log` thừa, secret, `.env` hay mã tạm.
+
+### Bước 5 — Báo cáo bàn giao trung thực
+- Liệt kê ngắn gọn các file đã tạo/sửa.
+- Ánh xạ nhanh từng `AC-n` đã đạt và test tương ứng.
+- Ghi rõ **lệnh nào đã chạy + kết quả**, và **phần nào chưa kiểm chứng được** (vd: chưa test với DB sống / trình duyệt).
