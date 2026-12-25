@@ -1,0 +1,30 @@
+{
+  "safety-and-boundary-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|view_file|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/pre-tool-guard.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "post-edit-biome-lint": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/post-edit-lint.mjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

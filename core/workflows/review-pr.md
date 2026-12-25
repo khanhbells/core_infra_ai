@@ -29,7 +29,8 @@ Trước khi đưa bất kỳ lỗi nào vào báo cáo, **bắt buộc xác min
 - Đã kiểm tra giá trị mặc định, middleware, schema constraint hoặc caller ở file khác chưa?
 - Nếu không chắc 100% từ đọc tĩnh → chuyển sang mục **`Needs-Verify`** thay vì kết luận là bug!
 
-### Bước 5 — Xuất báo cáo chuẩn
+### Bước 5 — Xuất báo cáo chuẩn & Cập nhật Pain Points Log
 - Xuất báo cáo theo `.agents/templates/code-review.template.md`.
 - Gắn **`Confidence: X/10`** riêng cho từng phát hiện (`Critical`, `Major`, `Minor`).
 - Kết luận `REQUEST_CHANGES` nếu có bất kỳ lỗi `Critical`, lỗi `Major`, hoặc thiếu `AC-n`.
+- Nếu có phát hiện `Critical`/`Major` và `AGENTS.md` khai báo `Pain Points Log`: tự append tối đa 1–3 dòng (tránh trùng lặp, không sửa file code dự án) và thông báo lại ở cuối báo cáo.

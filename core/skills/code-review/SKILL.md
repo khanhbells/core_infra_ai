@@ -37,12 +37,14 @@ Review code theo bằng chứng xác thực — ưu tiên bắt đúng lỗi thi
    - Kiểm tra xem middleware, schema DB, default value hoặc hàm gọi ở nơi khác đã xử lý chưa.
    - Nếu không thể chứng minh chắc chắn từ đọc tĩnh → đưa vào mục **`Needs-Verify`**, không gán nhãn `Critical/Major`.
 
-5. **Xuất báo cáo chuẩn:**
+5. **Xuất báo cáo chuẩn & Ghi nhận Pain Points:**
    - Dùng khuôn `.agents/templates/code-review.template.md`.
    - Mỗi phát hiện đều phải có: **Severity (`Critical | Major | Minor`)**, **`file:line`**, **bằng chứng**, **tác động**, **đề xuất sửa**, và **`Confidence: X/10`**.
    - Nếu có bất kỳ lỗi `Critical`, `Major`, hoặc thiếu `AC-n` → kết luận **`REQUEST_CHANGES`**.
+   - **Tự động ghi Pain Points Log (không sửa code dự án):** Nếu phát hiện lỗi **`Critical` hoặc `Major`** (hoặc lỗi lặp lại đáng chú ý) và `AGENTS.md` có khai báo `Pain Points Log` → đọc file log tránh trùng, **tự append tối đa 1–3 dòng ngắn** với trạng thái `Mở (từ review)` (tuyệt đối không chạm vào code của repo dự án) và báo rõ dòng vừa ghi ở cuối báo cáo.
 
 ## Tiêu chí tự kiểm tra (Self-Check)
 - [ ] Đã dùng 3 dấu chấm `...` khi diff branch?
 - [ ] Mọi `AC-n` đều được map tới `file:line`?
 - [ ] Mọi finding đều đã đọc file thật (vượt qua Anti-False-Positive Gate) và có `Confidence: X/10`?
+- [ ] Nếu có `Critical`/`Major` và có `Pain Points Log`, đã tự append ngắn gọn (không trùng lặp)?

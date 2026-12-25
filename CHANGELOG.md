@@ -2,6 +2,18 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [0.2.0] - 2026-12-25 (Phase 3 — Harness & Guardrails)
+### Added
+- `core/hooks/pre-tool-guard.mjs`: `PreToolUse` hook chặn đọc/sửa `.env`/private keys, chặn lệnh hủy hoại (`rm -rf /`, `git push --force main`, `git reset --hard`, `DROP TABLE`), và bảo vệ ranh giới `pureCodeRepos` / `generatedDirs` (đọc từ `.agents/guard-config.json` của từng workspace).
+- `core/hooks/post-edit-lint.mjs`: `PostToolUse` hook chạy Biome tức thì trên đúng 1 file vừa sửa (~20–50ms) và trả thẳng lỗi về cho AI tự sửa.
+- `core/hooks/hooks.json`: Cấu hình Antigravity lifecycle hooks chuẩn camelCase protojson.
+- `core/hooks/hooks.test.mjs`: Bộ unit test bằng `node --test` kiểm chứng cả `PreToolUse` và `PostToolUse`.
+- Cập nhật `manifest.yaml` & `scripts/sync-to-project.sh` tự động đồng bộ `hooks/` và `hooks.json` mà không ghi đè `.agents/guard-config.json`.
+
+## [0.1.1] - 2026-12-24 (Phase 1.1)
+### Added / Changed
+- Tích hợp cơ chế tự động ghi nhận bài học vào `Pain Points Log` (có bộ lọc ngưỡng `Critical`/`Major`, bug thật, hoặc khi người dùng sửa lưng AI; chống trùng lặp, bỏ qua lỗi typo/lint nhỏ) vào `systematic-debug`, `code-review`, `debug-root-cause.md`, `review-pr.md`, và `AGENTS.template.md`.
+
 ## [0.1.0] - 2026-12-24 (Phase 1)
 ### Added
 - `core/templates/`: 4 khuôn chuẩn (`feature-spec`, `implementation-plan`, `adr`, `code-review`).

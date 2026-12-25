@@ -1,7 +1,7 @@
-# Khai báo các module thuộc lõi core_infra_ai (v0.1.0)
-# Thiết kế tối giản cho Phase 1 — tách rõ Core (tái sử dụng) khỏi Project Overlay.
+# Khai báo các module thuộc lõi core_infra_ai (v0.2.0)
+# Tách rõ Core (tái sử dụng) khỏi Project Overlay.
 
-version: "0.1.0"
+version: "0.2.0"
 target_dir: ".agents"
 
 modules:
@@ -20,9 +20,16 @@ modules:
       - from: "core/precedence.md"
         to: ".agents/precedence.md"
         disclosure: "on-demand"
+      - from: "core/hooks"
+        to: ".agents/hooks"
+        disclosure: "lifecycle"     # Tự chạy ở PreToolUse / PostToolUse (0 token khi khởi động)
+      - from: "core/hooks/hooks.json"
+        to: ".agents/hooks.json"
+        disclosure: "lifecycle"
 
 project_owned_files:
   # Không bao giờ bị script sync ghi đè — thuộc quyền kiểm soát riêng của từng dự án
   - "AGENTS.md"
+  - ".agents/guard-config.json"
   - "docs/**"
   - ".env*"

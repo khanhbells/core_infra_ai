@@ -24,9 +24,10 @@
 2. Không viết test hình thức; mỗi test phải bảo vệ một hành vi hoặc ràng buộc thực tế.
 
 ### Bước 4 — Tự kiểm chứng bắt buộc (Verification Gate)
-1. Chạy lệnh kiểm tra tổng của dự án trong `AGENTS.md` (ví dụ: `pnpm check:all` gồm `lint + typecheck + test + build`).
-2. Nếu có lỗi → đọc kỹ thông báo lỗi, sửa triệt để và chạy lại đến khi **xanh 100%**.
-3. Kiểm tra `git status` và `git diff` để đảm bảo:
+1. Chạy lệnh kiểm tra tổng của dự án trong `AGENTS.md` (ví dụ: `pnpm check:all` gồm `lint + typecheck + arch:check + test + build`, và kiểm tra Doc Drift nếu có).
+2. **Closed-Loop UI Verification (khi thay đổi UI):** Nếu có dev server và Playwright/Browser MCP sẵn sàng, tự mở trang thực tế để kiểm tra luồng chính, trạng thái lỗi bên trong modal, và xác nhận không có lỗi console/network 5xx.
+3. Nếu có lỗi → đọc kỹ thông báo lỗi, sửa triệt để và chạy lại đến khi **xanh 100%**.
+4. Kiểm tra `git status` và `git diff` để đảm bảo:
    - Không sửa lan sang file ngoài phạm vi.
    - Không để sót `console.log` thừa, secret, `.env` hay mã tạm.
 

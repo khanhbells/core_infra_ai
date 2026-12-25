@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Đồng bộ bộ khung Core (v0.1.0) sang thư mục `.agents/` của dự án đích.
-# Không bao giờ ghi đè AGENTS.md hay docs/ thuộc Project Overlay.
+# Đồng bộ bộ khung Core (v0.2.0) sang thư mục `.agents/` của dự án đích.
+# Không bao giờ ghi đè AGENTS.md, .agents/guard-config.json hay docs/ thuộc Project Overlay.
 
-CORE_VERSION="0.1.0"
+CORE_VERSION="0.2.0"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CORE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
@@ -21,16 +21,22 @@ if [[ "${TARGET_DIR}" == "${CORE_ROOT}" ]]; then
 fi
 
 DEST="${TARGET_DIR}/.agents"
-mkdir -p "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates"
+mkdir -p "${DEST}"
 
-# Xóa bản sync cũ của đúng 3 thư mục do Core quản lý để tránh file mồ côi
-rm -rf "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates"
-mkdir -p "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates"
+# Xóa bản sync cũ của đúng 4 thư mục do Core quản lý để tránh file mồ côi
+rm -rf "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates" "${DEST}/hooks"
+mkdir -p "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates" "${DEST}/hooks"
 
 cp -R "${CORE_ROOT}/core/skills/." "${DEST}/skills/"
 cp -R "${CORE_ROOT}/core/workflows/." "${DEST}/workflows/"
 cp -R "${CORE_ROOT}/core/templates/." "${DEST}/templates/"
 cp "${CORE_ROOT}/core/precedence.md" "${DEST}/precedence.md"
+
+# Đồng bộ Lifecycle Hooks (không copy hooks.test.mjs sang workspace đích)
+cp "${CORE_ROOT}/core/hooks/pre-tool-guard.mjs" "${DEST}/hooks/pre-tool-guard.mjs"
+cp "${CORE_ROOT}/core/hooks/post-edit-lint.mjs" "${DEST}/hooks/post-edit-lint.mjs"
+chmod +x "${DEST}/hooks/pre-tool-guard.mjs" "${DEST}/hooks/post-edit-lint.mjs"
+cp "${CORE_ROOT}/core/hooks/hooks.json" "${DEST}/hooks.json"
 
 SYNCED_AT="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 cat > "${DEST}/.ai-core-sync.json" <<EOF
@@ -38,7 +44,7 @@ cat > "${DEST}/.ai-core-sync.json" <<EOF
   "source": "core_infra_ai",
   "version": "${CORE_VERSION}",
   "syncedAt": "${SYNCED_AT}",
-  "modules": ["skills", "workflows", "templates", "precedence"]
+  "modules": ["skills", "workflows", "templates", "precedence", "hooks"]
 }
 EOF
 
@@ -47,3 +53,4 @@ echo "   - Skills:     .agents/skills/ (Antigravity auto-discovery / Progressive
 echo "   - Workflows:  .agents/workflows/ (On-demand)"
 echo "   - Templates:  .agents/templates/ (On-demand)"
 echo "   - Precedence: .agents/precedence.md"
+echo "   - Hooks:      .agents/hooks.json + .agents/hooks/ (PreToolUse + PostToolUse)"

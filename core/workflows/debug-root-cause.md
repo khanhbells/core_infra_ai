@@ -28,6 +28,6 @@
 3. Chạy lại regression test (phải **PASS**) và chạy lệnh kiểm tra tổng của dự án (`pnpm check:all`).
 
 ### Bước 5 — Đóng vòng phản hồi (Prevent Recurrence)
-Sau khi fix xong, tự hỏi nhanh:
+Sau khi fix xong:
 - Lỗi này có bắt được bằng **Linter / Typecheck / DB Constraint** không? → Ưu tiên thêm ngay.
-- Nếu là bẫy AI hay mắc → ghi 1 dòng vào `pain-points.md` (hoặc `docs/gotchas.md` ở Phase 2).
+- Nếu là bug thật / lỗi AI làm sai (không phải typo lặt vặt) và `AGENTS.md` có khai báo `Pain Points Log` → đọc log tránh trùng, **tự append 1 dòng ngắn** vào bảng và báo lại cho người dùng.

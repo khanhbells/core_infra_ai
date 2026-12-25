@@ -37,7 +37,10 @@ Mục tiêu là **chứng minh nguyên nhân gốc (`file:line`)** rồi mới s
 
 5. **Đóng vòng phòng ngừa (Prevent Recurrence):**
    - Báo cáo ngắn gọn: **Root cause (`file:line`) → Fix tối thiểu → Test đã thêm → Kết quả `check:all`**.
-   - Nếu đây là lỗi lặp lại do thiếu quy ước hoặc AI hiểu nhầm, đề xuất ghi 1 dòng vào `pain-points.md` (hoặc nâng thành lint rule / DB constraint).
+   - **Tự động cập nhật Pain Points Log:** Nếu `AGENTS.md` có khai báo đường dẫn `Pain Points Log` (vd: `pain-points.md` hoặc `core_infra_ai/pain-points.md`) và lỗi này là **bug thật / lỗi AI tự gây ra / lỗi hiểu sai nghiệp vụ** (không phải lỗi typo hay format nhỏ):
+     1. Đọc file log trước để **tránh ghi trùng** dòng đã có.
+     2. Tự append **1 dòng ngắn gọn** đúng cột bảng (`Ngày | Dự án | AI đã làm sai gì? | Nguyên nhân gốc | Hướng trị đề xuất | Trạng thái`), ưu tiên đề xuất hướng trị bằng **Linter / Hook / Test**.
+     3. Ghi rõ trong câu trả lời cuối cùng dòng vừa thêm vào log để người dùng nắm được.
 
 ## Tiêu chí tự kiểm tra (Self-Check)
 - [ ] Đã chứng minh root cause tại `file:line` trước khi sửa code?
