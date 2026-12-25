@@ -17,7 +17,7 @@ Biến ý tưởng còn mơ hồ của người dùng thành **hợp đồng ngh
 
 1. **Đọc ngữ cảnh nền (chỉ đọc, không sửa code):**
    - Đọc `AGENTS.md` để nắm kiến trúc, lệnh kiểm tra và các ràng buộc bất biến.
-   - Đọc spec/tài liệu hiện có trong `docs/specs/` (và `docs/glossary.md`, `docs/adr/` nếu tồn tại) để **không hỏi lại** những gì đã chốt.
+   - Đọc spec/tài liệu hiện có trong `docs/specs/`, `docs/glossary.md`, và **bắt buộc kiểm tra các ADR đang `ACCEPTED` trong `docs/adr/`** liên quan tới tính năng (vd: bảo mật, geofencing, trạng thái, thanh toán) để **không hỏi lại** và **không viết Spec mâu thuẫn với quyết định kiến trúc đã chốt**.
    - Tham khảo chi tiết quy trình tại `.agents/workflows/plan-feature.md` (nếu có trong workspace).
 
 2. **Chạy Clarify Gate (Hỏi làm rõ trước khi viết Spec):**
@@ -41,6 +41,7 @@ Biến ý tưởng còn mơ hồ của người dùng thành **hợp đồng ngh
    - Chờ người dùng xác nhận trước khi sang bước triển khai code.
 
 ## Tiêu chí tự kiểm tra (Self-Check)
+- [ ] Đã đọc và đối chiếu chéo các ADR (`docs/adr/`) liên quan để đảm bảo Spec không mâu thuẫn với quyết định đã chốt?
 - [ ] Đã hỏi lại các điểm mơ hồ quan trọng thay vì tự suy diễn?
 - [ ] Spec không vi phạm bất kỳ ràng buộc nào trong `AGENTS.md`?
 - [ ] Mọi `AC-n` đều đủ cụ thể để viết unit/integration test mà không phải đoán thêm?

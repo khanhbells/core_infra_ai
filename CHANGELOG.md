@@ -2,6 +2,11 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [0.2.1] - 2026-12-25 (Phase 3.1 — ADR Cross-Check)
+### Changed
+- `core/skills/spec-writing/SKILL.md`, `core/workflows/plan-feature.md`: Bắt buộc đọc & đối chiếu chéo các ADR (`docs/adr/`) liên quan trước khi chốt Spec (rút kinh nghiệm từ vụ `SPEC-002` bỏ qua `ADR-0002`).
+- `core/skills/code-review/SKILL.md`, `core/workflows/review-pr.md`: Bắt buộc Reviewer đối chiếu chéo cả Feature Spec lẫn `docs/adr/` để phát hiện lỗi Spec lệch ADR.
+
 ## [0.2.0] - 2026-12-25 (Phase 3 — Harness & Guardrails)
 ### Added
 - `core/hooks/pre-tool-guard.mjs`: `PreToolUse` hook chặn đọc/sửa `.env`/private keys, chặn lệnh hủy hoại (`rm -rf /`, `git push --force main`, `git reset --hard`, `DROP TABLE`), và bảo vệ ranh giới `pureCodeRepos` / `generatedDirs` (đọc từ `.agents/guard-config.json` của từng workspace).

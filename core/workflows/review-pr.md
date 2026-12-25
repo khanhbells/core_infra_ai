@@ -12,8 +12,8 @@
 2. Nếu đang review thay đổi chưa commit trên máy: dùng `git status` + `git diff` (và `git diff --cached` nếu đã stage).
 
 ### Bước 2 — Tách yêu cầu thành `AC-1..AC-n` trước khi soi code
-1. Đọc `AGENTS.md` và file Spec tương ứng trong `docs/specs/`.
-2. Lập danh sách `AC-1..AC-n` và các ràng buộc bất biến của dự án.
+1. Đọc `AGENTS.md`, file Spec tương ứng trong `docs/specs/`, và **các ADR (`docs/adr/`) liên quan** (tránh trường hợp code khớp Spec nhưng cả hai đều lệch ADR đã chốt).
+2. Lập danh sách `AC-1..AC-n` và các ràng buộc bất biến của dự án/ADR.
 
 ### Bước 3 — Spec-to-Code Mapping & Soi rủi ro
 Đối chiếu từng `AC-n` với code thật (truy tới `file:line`), đồng thời kiểm tra 5 trục rủi ro:

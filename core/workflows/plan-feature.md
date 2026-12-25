@@ -12,7 +12,7 @@
 
 ### Bước 1 — Đọc bối cảnh trước khi hỏi
 1. Đọc `AGENTS.md` của dự án để nắm tech stack, lệnh kiểm tra và các ràng buộc bất biến.
-2. Đọc các tài liệu liên quan trong `docs/specs/` (và `docs/glossary.md`, `docs/adr/` nếu có) để tránh hỏi lại những quyết định đã chốt.
+2. Đọc các tài liệu liên quan trong `docs/specs/`, `docs/glossary.md`, và **bắt buộc đọc các ADR (`docs/adr/`) có liên quan** để đảm bảo Spec mới không mâu thuẫn với quyết định kiến trúc/bảo mật đã chốt.
 3. Kiểm tra nhanh các file code liên quan (chỉ đọc, **chưa sửa code**).
 
 ### Bước 2 — Làm rõ điểm mơ hồ (Clarify Gate)

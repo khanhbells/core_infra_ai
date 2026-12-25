@@ -4,7 +4,7 @@ set -euo pipefail
 # Đồng bộ bộ khung Core (v0.2.0) sang thư mục `.agents/` của dự án đích.
 # Không bao giờ ghi đè AGENTS.md, .agents/guard-config.json hay docs/ thuộc Project Overlay.
 
-CORE_VERSION="0.2.0"
+CORE_VERSION="0.2.1"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CORE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 

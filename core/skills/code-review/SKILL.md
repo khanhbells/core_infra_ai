@@ -20,8 +20,8 @@ Review code theo bằng chứng xác thực — ưu tiên bắt đúng lỗi thi
    - Tham khảo quy trình đầy đủ tại `.agents/workflows/review-pr.md` (nếu có).
 
 2. **Tách tiêu chí kiểm tra trước khi soi code:**
-   - Đọc `AGENTS.md` (nắm các ràng buộc bất biến) và file Spec liên quan trong `docs/specs/`.
-   - Liệt kê rõ từng `AC-1..AC-n` để làm checklist đối chiếu.
+   - Đọc `AGENTS.md` (nắm các ràng buộc bất biến), file Spec tương ứng trong `docs/specs/`, và **các ADR (`docs/adr/`) liên quan** tới miền nghiệp vụ đang review (để bắt cả lỗi Spec bị lệch so với ADR!).
+   - Liệt kê rõ từng `AC-1..AC-n` và các bất biến từ ADR để làm checklist đối chiếu.
 
 3. **Spec-to-Code Mapping & Soi 5 trục rủi ro:**
    - Map từng `AC-n` tới đúng `file:line` trong code và đánh dấu `PASS | FAIL | PARTIAL | MISSING`.
@@ -45,6 +45,7 @@ Review code theo bằng chứng xác thực — ưu tiên bắt đúng lỗi thi
 
 ## Tiêu chí tự kiểm tra (Self-Check)
 - [ ] Đã dùng 3 dấu chấm `...` khi diff branch?
+- [ ] Đã đối chiếu chéo với cả Feature Spec lẫn các ADR (`docs/adr/`) liên quan?
 - [ ] Mọi `AC-n` đều được map tới `file:line`?
 - [ ] Mọi finding đều đã đọc file thật (vượt qua Anti-False-Positive Gate) và có `Confidence: X/10`?
 - [ ] Nếu có `Critical`/`Major` và có `Pain Points Log`, đã tự append ngắn gọn (không trùng lặp)?
