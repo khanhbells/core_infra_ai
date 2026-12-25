@@ -1,0 +1,30 @@
+{
+  "name": "reviewer",
+  "version": "0.3.0",
+  "title": "Independent Spec & ADR Code Reviewer",
+  "description": "Read-only adversarial reviewer that inspects 3-dot git diffs against Feature Specs and ACCEPTED ADRs, applies an Anti-False-Positive Gate, scores per-finding Confidence, and routes fixes cleanly.",
+  "permissions": {
+    "readCode": true,
+    "writeCode": false,
+    "writeSpecs": false,
+    "runDestructiveCommands": false
+  },
+  "antigravity": {
+    "enableWriteTools": false,
+    "enableSubagentTools": false,
+    "enableMcpTools": false,
+    "recommendedModel": "pro",
+    "workspace": "inherit"
+  },
+  "skills": ["code-review"],
+  "workflows": ["review-pr"],
+  "handoffOutput": {
+    "maxSummaryLines": 30,
+    "requiredFields": [
+      "verdict",
+      "specAndAdrMapping",
+      "findingsWithConfidence",
+      "routeTarget"
+    ]
+  }
+}

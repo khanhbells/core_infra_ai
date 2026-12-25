@@ -2,6 +2,14 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [0.3.0] - 2026-12-25 (Phase 4 — Role Orchestration & Parallelization)
+### Added
+- `core/agents/`: Bộ định nghĩa chuẩn cho 3 vai trò lõi (`planner`, `builder`, `reviewer`) tách riêng `config.json` + `persona.md`, đi kèm `handoff-contract.md` (giới hạn summary ≤ 30 dòng, Model Tiering, quy tắc định tuyến `RouteTarget: none | builder | planner`) và `agents.test.mjs` kiểm chứng tự động cả phân quyền lẫn YAML frontmatter của toàn bộ skills.
+- `core/skills/role-orchestration/SKILL.md`: Skill chuẩn mở hướng dẫn điều phối 3 vai trò (hỗ trợ cả Antigravity subagents lẫn multi-session thủ công).
+- `core/skills/git-worktree/`: Skill + CLI không phụ thuộc ngoài (`scripts/worktree.mjs`) hỗ trợ `create / list / remove / prune` (mặc định đặt tại `<repo-parent>/.worktrees/<repo>/<slug>` để giữ repo code thuần sạch 100%, chặn xóa nhầm worktree còn thay đổi chưa commit) kèm integration test thật (`scripts/worktree.test.mjs`).
+### Changed
+- `manifest.yaml` & `scripts/sync-to-project.sh`: Đồng bộ thêm `.agents/agents/`, giữ quyền thực thi cho `worktree.mjs`, và tự loại trừ mọi file `*.test.mjs` khỏi workspace đích.
+
 ## [0.2.1] - 2026-12-25 (Phase 3.1 — ADR Cross-Check)
 ### Changed
 - `core/skills/spec-writing/SKILL.md`, `core/workflows/plan-feature.md`: Bắt buộc đọc & đối chiếu chéo các ADR (`docs/adr/`) liên quan trước khi chốt Spec (rút kinh nghiệm từ vụ `SPEC-002` bỏ qua `ADR-0002`).

@@ -1,0 +1,31 @@
+{
+  "name": "planner",
+  "version": "0.3.0",
+  "title": "Feature Planner & Spec Architect",
+  "description": "Read-only architect role that clarifies ambiguous requirements, cross-checks ACCEPTED ADRs, and authors testable Feature Specs (AC-1..n) and Implementation Plans.",
+  "permissions": {
+    "readCode": true,
+    "writeCode": false,
+    "writeSpecs": true,
+    "runDestructiveCommands": false
+  },
+  "antigravity": {
+    "enableWriteTools": false,
+    "enableSubagentTools": false,
+    "enableMcpTools": false,
+    "recommendedModel": "pro",
+    "workspace": "inherit"
+  },
+  "skills": ["spec-writing"],
+  "workflows": ["plan-feature"],
+  "handoffOutput": {
+    "maxSummaryLines": 30,
+    "requiredFields": [
+      "specPath",
+      "planPath",
+      "acceptanceCriteria",
+      "checkedAdrs",
+      "outOfScope"
+    ]
+  }
+}

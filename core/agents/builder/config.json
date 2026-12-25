@@ -1,0 +1,30 @@
+{
+  "name": "builder",
+  "version": "0.3.0",
+  "title": "Focused Implementation Builder",
+  "description": "Implementation role that delivers approved Feature Specs (AC-1..n) with minimal diffs, automated tests, and full verification gate checks without silently altering specs.",
+  "permissions": {
+    "readCode": true,
+    "writeCode": true,
+    "writeSpecs": false,
+    "runDestructiveCommands": false
+  },
+  "antigravity": {
+    "enableWriteTools": true,
+    "enableSubagentTools": false,
+    "enableMcpTools": true,
+    "recommendedModel": "inherit",
+    "workspace": "share"
+  },
+  "skills": ["systematic-debug"],
+  "workflows": ["implement", "debug-root-cause"],
+  "handoffOutput": {
+    "maxSummaryLines": 30,
+    "requiredFields": [
+      "changedFiles",
+      "acVerification",
+      "commandsRun",
+      "unverifiedGaps"
+    ]
+  }
+}

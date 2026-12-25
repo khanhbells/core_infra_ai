@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Đồng bộ bộ khung Core (v0.2.0) sang thư mục `.agents/` của dự án đích.
+# Đồng bộ bộ khung Core (v0.3.0) sang thư mục `.agents/` của dự án đích.
 # Không bao giờ ghi đè AGENTS.md, .agents/guard-config.json hay docs/ thuộc Project Overlay.
 
-CORE_VERSION="0.2.1"
+CORE_VERSION="0.3.0"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CORE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
@@ -23,14 +23,21 @@ fi
 DEST="${TARGET_DIR}/.agents"
 mkdir -p "${DEST}"
 
-# Xóa bản sync cũ của đúng 4 thư mục do Core quản lý để tránh file mồ côi
-rm -rf "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates" "${DEST}/hooks"
-mkdir -p "${DEST}/skills" "${DEST}/workflows" "${DEST}/templates" "${DEST}/hooks"
+# Xóa bản sync cũ của đúng 5 thư mục do Core quản lý để tránh file mồ côi
+rm -rf "${DEST}/skills" "${DEST}/agents" "${DEST}/workflows" "${DEST}/templates" "${DEST}/hooks"
+mkdir -p "${DEST}/skills" "${DEST}/agents" "${DEST}/workflows" "${DEST}/templates" "${DEST}/hooks"
 
 cp -R "${CORE_ROOT}/core/skills/." "${DEST}/skills/"
+cp -R "${CORE_ROOT}/core/agents/." "${DEST}/agents/"
 cp -R "${CORE_ROOT}/core/workflows/." "${DEST}/workflows/"
 cp -R "${CORE_ROOT}/core/templates/." "${DEST}/templates/"
 cp "${CORE_ROOT}/core/precedence.md" "${DEST}/precedence.md"
+
+# Không mang file unit test của Core sang workspace đích
+find "${DEST}/skills" "${DEST}/agents" -type f -name '*.test.mjs' -delete
+if [[ -f "${DEST}/skills/git-worktree/scripts/worktree.mjs" ]]; then
+  chmod +x "${DEST}/skills/git-worktree/scripts/worktree.mjs"
+fi
 
 # Đồng bộ Lifecycle Hooks (không copy hooks.test.mjs sang workspace đích)
 cp "${CORE_ROOT}/core/hooks/pre-tool-guard.mjs" "${DEST}/hooks/pre-tool-guard.mjs"
@@ -44,12 +51,13 @@ cat > "${DEST}/.ai-core-sync.json" <<EOF
   "source": "core_infra_ai",
   "version": "${CORE_VERSION}",
   "syncedAt": "${SYNCED_AT}",
-  "modules": ["skills", "workflows", "templates", "precedence", "hooks"]
+  "modules": ["skills", "agents", "workflows", "templates", "precedence", "hooks"]
 }
 EOF
 
 echo "✅ Đã đồng bộ core_infra_ai v${CORE_VERSION} -> ${DEST}"
 echo "   - Skills:     .agents/skills/ (Antigravity auto-discovery / Progressive Disclosure)"
+echo "   - Agents:     .agents/agents/ (planner, builder, reviewer + handoff-contract.md)"
 echo "   - Workflows:  .agents/workflows/ (On-demand)"
 echo "   - Templates:  .agents/templates/ (On-demand)"
 echo "   - Precedence: .agents/precedence.md"
