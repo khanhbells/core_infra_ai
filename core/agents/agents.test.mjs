@@ -88,5 +88,12 @@ describe("core/skills open-standard SKILL.md frontmatter validation", () => {
       );
       assert.match(frontmatter, /^description:/m, `Missing description in ${skillDir}/SKILL.md`);
     }
+
+    const orchestrationSkill = fs.readFileSync(
+      path.join(SKILLS_DIR, "role-orchestration", "SKILL.md"),
+      "utf8",
+    );
+    assert.match(orchestrationSkill, /docs\/adr\/\*\.md/);
+    assert.match(orchestrationSkill, /git diff/);
   });
 });

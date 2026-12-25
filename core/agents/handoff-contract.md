@@ -52,6 +52,7 @@
 
 1. **Chế độ A — Điều phối trong 1 phiên Antigravity (Subagents):**
    - Coordinator đọc `.agents/agents/<role>/{config.json,persona.md}`, gọi `define_subagent` theo đúng `EnableWriteTools`, rồi `invoke_subagent` kèm `Model` phù hợp.
+   - **Pre-flight cho subagent read-only (`EnableWriteTools: false`):** Vì subagent read-only không có shell (`run_command`), Coordinator **bắt buộc** liệt kê sẵn danh sách đường dẫn `docs/adr/*.md` cho `planner`/`reviewer`, và chạy `git status --short` + `git diff` (3-dot hoặc local, lưu ra file scratch nếu dài) rồi truyền đường dẫn cho `reviewer` đọc bằng `read_file`.
    - Nếu chạy ≥ 2 `builder` song song trên 2 task độc lập → tạo **Git Worktree** riêng (xem skill `git-worktree`) hoặc dùng `Workspace: "share"` để không đè file nhau.
 2. **Chế độ B — Tách phiên chat thủ công (Multi-Session):**
    - Phiên 1: đóng vai `planner` (kích hoạt skill `spec-writing`).

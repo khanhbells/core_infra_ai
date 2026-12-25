@@ -2,6 +2,11 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [0.3.1] - 2026-12-25 (Phase 4.1 — Read-Only Subagent Pre-Flight Context)
+### Changed
+- `core/skills/role-orchestration/SKILL.md` & `core/agents/handoff-contract.md`: Bắt buộc Coordinator chuẩn bị sẵn danh sách đường dẫn `docs/adr/*.md` và đầu ra `git status` + `git diff` (lưu file scratch nếu lớn) trước khi gọi subagent read-only (`planner`/`reviewer` với `EnableWriteTools: false` không có shell).
+- `core/agents/agents.test.mjs`: Bổ sung assertion bảo vệ yêu cầu truyền `docs/adr/*.md` và `git diff` trong `role-orchestration/SKILL.md`.
+
 ## [0.3.0] - 2026-12-25 (Phase 4 — Role Orchestration & Parallelization)
 ### Added
 - `core/agents/`: Bộ định nghĩa chuẩn cho 3 vai trò lõi (`planner`, `builder`, `reviewer`) tách riêng `config.json` + `persona.md`, đi kèm `handoff-contract.md` (giới hạn summary ≤ 30 dòng, Model Tiering, quy tắc định tuyến `RouteTarget: none | builder | planner`) và `agents.test.mjs` kiểm chứng tự động cả phân quyền lẫn YAML frontmatter của toàn bộ skills.
