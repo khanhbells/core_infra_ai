@@ -2,6 +2,21 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [1.0.0] - 2026-12-25 (Phase 7 — Packaging, `ai-core` CLI, Golden Evals & Long-Term Ops)
+### Added
+- `packages/cli/`: CLI **0 dependency ngoài** (`ai-core`) với 4 lệnh vận hành chuẩn:
+  - `ai-core init <dir>`: Khởi tạo trọn gói dự án mới trong 1 lệnh (`AGENTS.md`, `docs/{architecture,glossary,gotchas}.md`, `docs/{adr,specs,contracts}/`, `.agents/guard-config.json` + sync Core) mà không bao giờ ghi đè file đã có của dự án.
+  - `ai-core sync <dir> [--dry-run] [--force]`: Đồng bộ Core kèm kiểm tra sửa tay cục bộ bằng SHA-256 checksum và tự động tạo backup snapshot tại `.agents/.backups/<timestamp>/` (giữ tối đa 5 bản gần nhất).
+  - `ai-core rollback <dir> [--list] [--snapshot <id>]`: Khôi phục nhanh `.agents/` về snapshot trước khi sync.
+  - `ai-core doctor <dir> [--json]`: Kiểm tra sức khỏe toàn diện (Node version, ngân sách dòng `AGENTS.md <= 120`, version drift/local edits, YAML frontmatter của toàn bộ skills, hooks integrity, MCP plugin entrypoint từ đúng `cwd` plugin, ranh giới `pureCodeRepos`, và broken Markdown links).
+- `evals/`: Bộ **12 Golden Cases** (`evals/cases/golden-cases.json`) rút trực tiếp từ `pain-points.md` và Phase 0–5, đi kèm runner định lượng (`evals/runner/run-evals.mjs`) và `evals/runner/evals.test.mjs` đo KPI startup budget, 0 Doc Drift, bảo mật Hook/SQL Guard và quy trình 3 vai.
+- `core/templates/pr.template.md`: PR template tích hợp câu hỏi đóng vòng phản hồi chống lặp lỗi.
+- `docs/authoring-guide.md` & `docs/pruning-playbook.md`: Sổ tay viết mở rộng không phình ngữ cảnh và quy trình cắt tỉa định kỳ hằng quý.
+- `.github/workflows/ci.yml`: CI độc lập bảo vệ chính `core_infra_ai` (unit/integration tests, Golden Evals và smoke test `init → doctor → sync → rollback` trên dự án trắng).
+### Changed
+- `scripts/sync-to-project.sh`: Chuyển thành wrapper gọn ủy quyền sang `packages/cli/bin/ai-core.mjs sync` (giữ tương thích ngược 100%).
+- `packages/mcp-starter/README.md`: Liệt kê đầy đủ 6 MCP tools đã đăng ký để vượt qua kiểm tra `EVAL-07` (0 Doc Drift).
+
 ## [0.4.0] - 2026-12-25 (Phase 5 — MCP Tools, Live Read-Only Data & 2-Tier Memory)
 ### Added
 - `packages/mcp-starter/`: Khung MCP Server **0 dependency ngoài** hỗ trợ song song **Stdio** và **Streamable HTTP** (`2025-03-26` + Bearer auth) với 6 tools tinh gọn (`get_project_bundle`, `search_project_knowledge`, `db_describe_schema`, `db_query_readonly`, `memory_remember`, `memory_recall`), đi kèm:

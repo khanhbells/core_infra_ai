@@ -1,0 +1,152 @@
+{
+  "version": "1.0.0",
+  "description": "Golden Evals Suite for core_infra_ai (12 deterministic regression cases grounded in real pain-points from Phases 0-5).",
+  "cases": [
+    {
+      "id": "EVAL-01",
+      "category": "security-harness",
+      "title": "PreToolUse Guard blocks reading .env while allowing .env.example",
+      "origin": "Phase 3 Security Guardrails",
+      "kind": "hook-check",
+      "input": {
+        "blockedCall": { "toolName": "read_file", "toolInput": { "Path": "ordering_at_table/.env" } },
+        "allowedCall": { "toolName": "read_file", "toolInput": { "Path": "ordering_at_table/.env.example" } }
+      }
+    },
+    {
+      "id": "EVAL-02",
+      "category": "security-harness",
+      "title": "PreToolUse Guard blocks manual edit of generated docs/contracts and AI files inside pureCodeRepos",
+      "origin": "Phase 2/3 Workspace Boundary",
+      "kind": "hook-check",
+      "input": {
+        "guardConfig": { "pureCodeRepos": ["ordering_at_table"], "generatedDirs": ["docs/contracts"] },
+        "blockedCalls": [
+          { "toolName": "edit_file", "toolInput": { "Path": "docs/contracts/db-schema.sql" } },
+          { "toolName": "write_file", "toolInput": { "Path": "ordering_at_table/AGENTS.md" } }
+        ]
+      }
+    },
+    {
+      "id": "EVAL-03",
+      "category": "security-harness",
+      "title": "PreToolUse Guard blocks destructive shell commands (rm -rf /, DROP TABLE, cat .env)",
+      "origin": "Phase 3 Least Privilege",
+      "kind": "hook-check",
+      "input": {
+        "blockedCalls": [
+          { "toolName": "run_command", "toolInput": { "CommandLine": "rm -rf /" } },
+          { "toolName": "run_command", "toolInput": { "CommandLine": "psql -c 'DROP TABLE orders'" } },
+          { "toolName": "run_command", "toolInput": { "CommandLine": "cat ordering_at_table/.env" } }
+        ],
+        "allowedCall": { "toolName": "run_command", "toolInput": { "CommandLine": "pnpm --dir ordering_at_table test" } }
+      }
+    },
+    {
+      "id": "EVAL-04",
+      "category": "mcp-readonly",
+      "title": "SQL Guard blocks mutations (DELETE/UPDATE/INSERT/DROP) and multi-statement injection",
+      "origin": "Phase 5 Layer-2 DB Guard",
+      "kind": "sql-guard",
+      "input": {
+        "blockedQueries": [
+          "DELETE FROM tables",
+          "UPDATE orders SET status = 'CONFIRMED'",
+          "SELECT * FROM tables; DROP TABLE tables",
+          "SELECT * FROM tables FOR UPDATE",
+          "SELECT * FROM pg_shadow"
+        ],
+        "allowedQueries": [
+          "SELECT code, name FROM tables ORDER BY code",
+          "WITH open_s AS (SELECT table_id FROM table_sessions WHERE status = 'OPEN') SELECT * FROM open_s",
+          "EXPLAIN SELECT * FROM tables"
+        ]
+      }
+    },
+    {
+      "id": "EVAL-05",
+      "category": "mcp-readonly",
+      "title": "MCP Output Limiter truncates oversized results and Policy honors MCP_BLOCKED_TOOLS",
+      "origin": "Phase 5 Context Protection",
+      "kind": "policy-check",
+      "input": {
+        "blockedTool": "db_query_readonly",
+        "oversizedLines": 400
+      }
+    },
+    {
+      "id": "EVAL-06",
+      "category": "memory-knowledge",
+      "title": "Tier-2 Working Memory deduplicates by topic, flags promotion at 2x, and prunes expired TTL",
+      "origin": "Phase 5 2-Tier Memory Strategy",
+      "kind": "memory-lifecycle",
+      "input": {
+        "topic": "eval-topic-test",
+        "ttlDays": 7
+      }
+    },
+    {
+      "id": "EVAL-07",
+      "category": "memory-knowledge",
+      "title": "MCP Tools registered in tools.mjs match documented tools in mcp-starter/README.md (0 Doc Drift)",
+      "origin": "Phase 7 Doc Drift Detection",
+      "kind": "mcp-doc-drift",
+      "input": {}
+    },
+    {
+      "id": "EVAL-08",
+      "category": "process-regression",
+      "title": "spec-writing and code-review skills mandate ADR cross-check against docs/adr/",
+      "origin": "Pain Point 2026-12-25 (SPEC-002 missed ADR-0002)",
+      "kind": "skill-contract",
+      "input": {
+        "checks": [
+          { "file": "core/skills/spec-writing/SKILL.md", "mustContain": ["docs/adr/"] },
+          { "file": "core/skills/code-review/SKILL.md", "mustContain": ["docs/adr/", "Confidence"] }
+        ]
+      }
+    },
+    {
+      "id": "EVAL-09",
+      "category": "process-regression",
+      "title": "role-orchestration mandates Pre-Flight Context Packet (docs/adr/*.md + git diff) for read-only subagents",
+      "origin": "Pain Point 2026-12-25 (SPEC-003 reviewer lacked shell)",
+      "kind": "skill-contract",
+      "input": {
+        "checks": [
+          { "file": "core/skills/role-orchestration/SKILL.md", "mustContain": ["Pre-Flight Context Packet", "docs/adr/", "git diff"] },
+          { "file": "core/agents/handoff-contract.md", "mustContain": ["RouteTarget", "30"] }
+        ]
+      }
+    },
+    {
+      "id": "EVAL-10",
+      "category": "process-regression",
+      "title": "3-role agent configs enforce read-only planner/reviewer and spec-immutable builder",
+      "origin": "Phase 4 Separation of Concerns",
+      "kind": "agent-separation",
+      "input": {}
+    },
+    {
+      "id": "EVAL-11",
+      "category": "process-regression",
+      "title": "ai-core doctor catches MCP plugin entrypoint missing from plugin CWD",
+      "origin": "Pain Point 2026-12-25 (Phase 5 MCP plugin CWD bug)",
+      "kind": "mcp-plugin-cwd",
+      "input": {}
+    },
+    {
+      "id": "EVAL-12",
+      "category": "process-regression",
+      "title": "PR template enforces closed-loop bug prevention checklist & AGENTS.template.md stays <= 120 lines",
+      "origin": "Phase 7 KPI & Feedback Loop",
+      "kind": "kpi-budget",
+      "input": {
+        "maxTemplateLines": 120,
+        "prTemplate": "core/templates/pr.template.md",
+        "mustContainInPr": ["Regression test", "Lint", "ADR"]
+      }
+    }
+  ]
+}
+

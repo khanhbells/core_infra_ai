@@ -1,0 +1,17 @@
+{
+  "name": "@core-infra-ai/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency CLI for core_infra_ai (init, sync, doctor, rollback).",
+  "bin": {
+    "ai-core": "./bin/ai-core.mjs"
+  },
+  "scripts": {
+    "test": "node --test src/cli.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+

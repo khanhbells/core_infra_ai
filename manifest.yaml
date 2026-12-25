@@ -1,7 +1,7 @@
-# Khai báo các module thuộc lõi core_infra_ai (v0.4.0)
+# Khai báo các module thuộc lõi core_infra_ai (v1.0.0)
 # Tách rõ Core (tái sử dụng) khỏi Project Overlay.
 
-version: "0.4.0"
+version: "1.0.0"
 target_dir: ".agents"
 
 modules:

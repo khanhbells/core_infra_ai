@@ -22,7 +22,7 @@ import { createToolRegistry } from "./tools.mjs";
 
 export const SERVER_INFO = {
   name: "core-infra-ai-mcp",
-  version: "0.4.0",
+  version: "1.0.0",
 };
 
 export const SUPPORTED_PROTOCOL_VERSION = "2025-03-26";

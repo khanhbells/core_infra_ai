@@ -1,0 +1,44 @@
+name: Core AI Infrastructure CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout core_infra_ai
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run all Core unit & integration tests
+        run: |
+          node --test \
+            core/hooks/hooks.test.mjs \
+            core/agents/agents.test.mjs \
+            core/skills/git-worktree/scripts/worktree.test.mjs \
+            packages/mcp-starter/src/mcp-starter.test.mjs \
+            packages/cli/src/cli.test.mjs \
+            evals/runner/evals.test.mjs
+
+      - name: Run Golden Evals Suite
+        run: node evals/runner/run-evals.mjs
+
+      - name: Verify Phase 7 DoD (fresh ai-core init + doctor + sync + rollback)
+        run: |
+          TMP_PROJ="$(mktemp -d)"
+          trap 'rm -rf "$TMP_PROJ"' EXIT
+          node packages/cli/bin/ai-core.mjs init "$TMP_PROJ" --project-name "CI Smoke App" --pure-code-repo "app"
+          mkdir -p "$TMP_PROJ/app"
+          node packages/cli/bin/ai-core.mjs doctor "$TMP_PROJ"
+          node packages/cli/bin/ai-core.mjs sync "$TMP_PROJ" --dry-run
+          node packages/cli/bin/ai-core.mjs sync "$TMP_PROJ"
+          node packages/cli/bin/ai-core.mjs rollback "$TMP_PROJ"
+          node packages/cli/bin/ai-core.mjs doctor "$TMP_PROJ"
+
