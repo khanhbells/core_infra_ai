@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "project-core-mcp": {
+      "command": "node",
+      "args": ["<PATH_TO_CORE_INFRA_AI>/packages/mcp-starter/src/server.mjs"],
+      "env": {
+        "MCP_WORKSPACE_ROOT": "<PATH_TO_WORKSPACE>",
+        "READONLY_DATABASE_URL": "postgresql://oat_readonly:oat_readonly_dev_password@localhost:5432/ordering_at_table",
+        "MCP_PG_DRIVER_BASE": "<PATH_TO_WORKSPACE>/ordering_at_table/apps/api"
+      }
+    },
+    "remote-team-mcp-example": {
+      "url": "http://127.0.0.1:3845/mcp"
+    }
+  }
+}

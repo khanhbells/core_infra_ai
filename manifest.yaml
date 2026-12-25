@@ -1,7 +1,7 @@
-# Khai báo các module thuộc lõi core_infra_ai (v0.3.1)
+# Khai báo các module thuộc lõi core_infra_ai (v0.4.0)
 # Tách rõ Core (tái sử dụng) khỏi Project Overlay.
 
-version: "0.3.1"
+version: "0.4.0"
 target_dir: ".agents"
 
 modules:
@@ -34,5 +34,7 @@ project_owned_files:
   # Không bao giờ bị script sync ghi đè — thuộc quyền kiểm soát riêng của từng dự án
   - "AGENTS.md"
   - ".agents/guard-config.json"
+  - ".agents/plugins/**"
+  - ".agents/.working-memory.json"
   - "docs/**"
   - ".env*"

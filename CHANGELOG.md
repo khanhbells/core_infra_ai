@@ -2,6 +2,17 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [0.4.0] - 2026-12-25 (Phase 5 — MCP Tools, Live Read-Only Data & 2-Tier Memory)
+### Added
+- `packages/mcp-starter/`: Khung MCP Server **0 dependency ngoài** hỗ trợ song song **Stdio** và **Streamable HTTP** (`2025-03-26` + Bearer auth) với 6 tools tinh gọn (`get_project_bundle`, `search_project_knowledge`, `db_describe_schema`, `db_query_readonly`, `memory_remember`, `memory_recall`), đi kèm:
+  - `src/policy.mjs`: Tool Policy Preflight (`MCP_BLOCKED_TOOLS`, `expensive` gate) & Output Limiter (cap 220 dòng / 12k ký tự).
+  - `src/sql-guard.mjs`: Read-Only SQL Guard tầng 2 (`SELECT`/`WITH`/`EXPLAIN`, chặn mutation/multi-statement/system catalog, ép `LIMIT <= 200` + `BEGIN READ ONLY` + `statement_timeout=5s`).
+  - `src/memory-store.mjs`: Tier-2 Working Memory có TTL tự hết hạn, chống trùng theo `topic` và gợi ý thăng hạng lên Team Memory trong Git.
+  - `src/mcp-starter.test.mjs`: Bộ test kiểm chứng SQL Guard, Policy/Limiter, Working Memory, real Stdio JSON-RPC và Streamable HTTP server.
+- `core/skills/memory-curator/SKILL.md`: Skill quản trị Memory 2 tầng (Git Team Memory vs local Working Memory có TTL) chống thối rữa tri thức.
+### Changed
+- `manifest.yaml` & `scripts/sync-to-project.sh`: Bảo vệ `.agents/plugins/**` và `.agents/.working-memory.json` thuộc Project Overlay.
+
 ## [0.3.1] - 2026-12-25 (Phase 4.1 — Read-Only Subagent Pre-Flight Context)
 ### Changed
 - `core/skills/role-orchestration/SKILL.md` & `core/agents/handoff-contract.md`: Bắt buộc Coordinator chuẩn bị sẵn danh sách đường dẫn `docs/adr/*.md` và đầu ra `git status` + `git diff` (lưu file scratch nếu lớn) trước khi gọi subagent read-only (`planner`/`reviewer` với `EnableWriteTools: false` không có shell).

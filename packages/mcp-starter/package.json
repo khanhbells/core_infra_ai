@@ -1,0 +1,12 @@
+{
+  "name": "@core-infra-ai/mcp-starter",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency MCP server starter with Tool Policy, Read-Only SQL Guard, 2-Tier Working Memory, and Stdio + Streamable HTTP transports.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:http": "node src/server.mjs --http --port 3845",
+    "test": "node --test src/mcp-starter.test.mjs"
+  }
+}
