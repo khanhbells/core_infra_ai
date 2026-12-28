@@ -2,6 +2,21 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [1.1.0] - 2026-12-28 (Clean Architecture & Long-Term Maintainability Pack)
+### Added
+- `core/templates/patterns.template.md`: Khuôn chuẩn `docs/patterns.md` (ngân sách file ≤ 500 dòng, hàm complexity ≤ 20, Backend 3 lớp + Result union + Domain Isolation, Frontend Thin Container + Functional Core, Rule of Three, Anti-Band-Aid).
+- `packages/cli/src/init.mjs`: `ai-core init` tự động sinh `docs/patterns.md` từ `patterns.template.md` cho mọi dự án mới.
+- `evals/cases/golden-cases.json` (`EVAL-13`, `EVAL-14`): Khóa cứng yêu cầu Maintainability trên cả 3 vai + `systematic-debug` và kiểm tra `ai-core init` sinh `docs/patterns.md`.
+### Changed
+- `core/agents/planner/persona.md` & `core/templates/implementation-plan.template.md`: Bắt buộc **Module Design & Decomposition Check** (kiểm tra số dòng file cũ, kế hoạch tách sub-module/sub-component trước khi nhồi thêm, chọn Pattern từ `docs/patterns.md`, đánh giá Coupling/Ripple Impact).
+- `core/agents/builder/persona.md` & `core/workflows/implement.md`: Bắt buộc tuân thủ `docs/patterns.md`, trần ≤ 500 dòng/file, tái sử dụng helper dùng chung, cấm nhồi thêm vào God File và cấm vá chắp vá.
+- `core/agents/reviewer/persona.md`, `core/skills/code-review/SKILL.md`, `core/workflows/review-pr.md`, `core/templates/code-review.template.md`: Bổ sung **Trục #6 — Design, Pattern Consistency & Maintainability Audit** kèm quyền đánh `Major` (`REQUEST_CHANGES`) cho God File, band-aid patch, copy-paste liên module và vi phạm ranh giới domain.
+- `core/skills/systematic-debug/SKILL.md` & `core/workflows/debug-root-cause.md`: Bổ sung **Structural Fix Gate** (phân biệt sửa tận gốc invariant vs vá triệu chứng `if`) và **Sibling Sweep** (rà các vị trí anh em lặp cùng mẫu lỗi).
+
+## [1.0.1] - 2026-12-28 (Context-Driven Clarify Gate)
+### Changed
+- `core/skills/spec-writing/SKILL.md`, `core/workflows/plan-feature.md`, `core/agents/planner/persona.md`, `core/AGENTS.template.md`: Bỏ giới hạn cứng "3–5 câu hỏi" ở Gate 1 (Clarify Gate), chuyển sang hỏi **đúng số lượng câu cần thiết theo ngữ cảnh thực tế** (`0` câu nếu yêu cầu + ADR đã rõ, `1–2` câu cho tính năng gọn không bịa thêm câu phụ, hoặc `> 5` câu gom nhóm cho tính năng phức tạp).
+
 ## [1.0.0] - 2026-12-25 (Phase 7 — Packaging, `ai-core` CLI, Golden Evals & Long-Term Ops)
 ### Added
 - `packages/cli/`: CLI **0 dependency ngoài** (`ai-core`) với 4 lệnh vận hành chuẩn:

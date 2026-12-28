@@ -49,6 +49,11 @@ export function runInit(
     .readFileSync(templatePath, "utf8")
     .replaceAll("<Tên Dự Án>", effectiveName);
 
+  const patternsTemplatePath = path.join(absCore, "core", "templates", "patterns.template.md");
+  const patternsStub = fs
+    .readFileSync(patternsTemplatePath, "utf8")
+    .replaceAll("<Tên Dự Án>", effectiveName);
+
   const archStub = `# Kiến trúc Hệ thống — ${effectiveName}
 
 > Bản đồ định vị nhanh cho lập trình viên mới và AI (1–2 trang).
@@ -92,6 +97,7 @@ flowchart LR
   const plannedProjectFiles = [
     { path: path.join(absTarget, "AGENTS.md"), content: agentsTemplate },
     { path: path.join(absTarget, "docs", "architecture.md"), content: archStub },
+    { path: path.join(absTarget, "docs", "patterns.md"), content: patternsStub },
     { path: path.join(absTarget, "docs", "glossary.md"), content: glossaryStub },
     { path: path.join(absTarget, "docs", "gotchas.md"), content: gotchasStub },
     {

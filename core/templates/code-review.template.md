@@ -22,7 +22,7 @@
   - **Tác động:** <Điều gì xảy ra nếu giữ nguyên>
   - **Đề xuất sửa:** <Hướng sửa tối thiểu>
 
-### Major (Thiếu AC, edge case quan trọng, vi phạm invariant/kiến trúc)
+### Major (Thiếu AC, edge case quan trọng, vi phạm invariant/kiến trúc, God File, fix chắp vá hoặc lệch `docs/patterns.md`)
 - *(Không có — hoặc liệt kê theo mẫu trên)*
 
 ### Minor (Độ rõ ràng, đặt tên, tối ưu nhỏ — không chặn merge)

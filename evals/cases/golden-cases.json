@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "description": "Golden Evals Suite for core_infra_ai (12 deterministic regression cases grounded in real pain-points from Phases 0-5).",
+  "version": "1.1.0",
+  "description": "Golden Evals Suite for core_infra_ai (14 deterministic regression cases grounded in real pain-points from Phases 0-7 & v1.1.0 Maintainability Pack).",
   "cases": [
     {
       "id": "EVAL-01",
@@ -145,6 +145,33 @@
         "maxTemplateLines": 120,
         "prTemplate": "core/templates/pr.template.md",
         "mustContainInPr": ["Regression test", "Lint", "ADR"]
+      }
+    },
+    {
+      "id": "EVAL-13",
+      "category": "process-regression",
+      "title": "All 3 roles + systematic-debug enforce docs/patterns.md, Anti-God-File decomposition, Maintainability Review Axis #6, and Structural Fix Gate",
+      "origin": "v1.1.0 Long-Term Code Health & Anti-Band-Aid Initiative",
+      "kind": "skill-contract",
+      "input": {
+        "checks": [
+          { "file": "core/agents/planner/persona.md", "mustContain": ["docs/patterns.md", "Module Design & Decomposition Check"] },
+          { "file": "core/templates/implementation-plan.template.md", "mustContain": ["Module Design & Decomposition Check", "Coupling"] },
+          { "file": "core/agents/builder/persona.md", "mustContain": ["docs/patterns.md", "500"] },
+          { "file": "core/agents/reviewer/persona.md", "mustContain": ["Design & Maintainability Audit", "Major"] },
+          { "file": "core/skills/code-review/SKILL.md", "mustContain": ["Design & Maintainability", "docs/patterns.md"] },
+          { "file": "core/skills/systematic-debug/SKILL.md", "mustContain": ["Structural Fix", "Sibling Sweep"] }
+        ]
+      }
+    },
+    {
+      "id": "EVAL-14",
+      "category": "process-regression",
+      "title": "ai-core init scaffolds docs/patterns.md from core/templates/patterns.template.md for every new project",
+      "origin": "v1.1.0 Canonical Pattern Onboarding",
+      "kind": "init-patterns",
+      "input": {
+        "mustContain": ["Rule of Three", "500", "Band-Aid"]
       }
     }
   ]

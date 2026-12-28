@@ -7,7 +7,7 @@
 - **Kiến trúc:** <Tech stack & cấu trúc thư mục chính>
 - **Tài liệu nguồn sự thật:**
   - Spec nghiệp vụ: `docs/specs/`
-  - Kiến trúc & Thuật ngữ (Phase 2+): `docs/architecture.md`, `docs/glossary.md`, `docs/adr/`
+  - Kiến trúc, Pattern & Thuật ngữ (Phase 2+): `docs/architecture.md`, `docs/patterns.md`, `docs/glossary.md`, `docs/adr/`
   - Bộ quy trình & templates từ Core: `.agents/workflows/`, `.agents/templates/`, `.agents/precedence.md`
   - Nhật ký lỗi AI (Pain Points Log): `<đường dẫn tới pain-points.md>`
 
@@ -27,7 +27,7 @@
 - **Kiểm tra tổng trước khi bàn giao:** `<check:all command>`
 
 ## Quy trình làm việc mặc định
-1. **Đọc trước khi sửa:** Kiểm tra `docs/specs/` trước khi code. Nếu còn mơ hồ ảnh hưởng nghiệp vụ/DB/UX → kích hoạt skill `spec-writing` và hỏi lại 3–5 câu trước khi code.
+1. **Đọc trước khi sửa:** Kiểm tra `docs/specs/` trước khi code. Nếu còn mơ hồ ảnh hưởng nghiệp vụ/DB/UX → kích hoạt skill `spec-writing` và chỉ hỏi đúng những điểm thật sự cần chốt trước khi code (không ép số lượng câu cố định).
 2. **Thay đổi tối thiểu & đúng phạm vi:** Không refactor phần không liên quan.
 3. **Tự kiểm chứng bắt buộc:** Chạy lệnh kiểm tra tổng xanh 100% trước khi báo hoàn thành.
 4. **Báo cáo trung thực:** Ghi rõ lệnh đã chạy, kết quả và phần chưa kiểm chứng được.

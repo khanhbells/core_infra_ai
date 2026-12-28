@@ -9,15 +9,16 @@
 
 ## Các bước bắt buộc
 
-### Bước 1 — Khóa phạm vi & Đọc code liên quan
-1. Đọc lại `AGENTS.md`, spec liên quan và đúng các file cần sửa.
-2. Kiểm tra `packages/shared` (hoặc module dùng chung của dự án) để tái sử dụng types, constants, validation schemas — không sao chép trùng lặp.
+### Bước 1 — Khóa phạm vi & Đọc chuẩn Pattern
+1. Đọc lại `AGENTS.md`, `docs/patterns.md` *(nếu có)*, spec/plan liên quan và đúng các file cần sửa.
+2. Kiểm tra `packages/shared`, `lib/` và components dùng chung để tái sử dụng types, constants, validation schemas, error handlers — không sao chép trùng lặp hay tự chế pattern mới.
 
-### Bước 2 — Triển khai theo trình tự an toàn
+### Bước 2 — Triển khai sạch theo trình tự an toàn
 1. **Shared contract / schema trước** (types, Zod validation, constants).
-2. **Domain / Backend logic + DB** (tuân thủ mọi ràng buộc trong `AGENTS.md`: tiền tệ, snapshot, transaction/index, auth/validation ở server).
-3. **Frontend / UI** (nếu thuộc phạm vi spec).
-4. **Quy tắc dừng khi gặp mơ hồ:** Nếu trong lúc code phát hiện lỗ hổng hoặc mâu thuẫn trong Spec → **dừng lại hỏi người dùng**, không tự ý đổi nghiệp vụ.
+2. **Domain / Backend logic + DB** (tuân thủ mọi ràng buộc trong `AGENTS.md`: tiền tệ, snapshot, transaction/index, auth/validation ở server, cô lập giữa các domain module).
+3. **Frontend / UI** (nếu thuộc phạm vi spec — giữ Page mỏng, tách modal/form/hook/pure helper).
+4. **Kỷ luật Maintainability:** Không tạo God File (> 500 dòng) hay hàm phức tạp rối rắm; nếu file cũ đã vượt trần, tách phần mới ra sub-module/sub-component sạch.
+5. **Quy tắc dừng khi gặp mơ hồ:** Nếu trong lúc code phát hiện lỗ hổng hoặc mâu thuẫn trong Spec → **dừng lại hỏi người dùng**, không tự ý đổi nghiệp vụ.
 
 ### Bước 3 — Viết test gắn với `AC-1..AC-n`
 1. Viết unit / integration test phủ cả **luồng chính (happy path)** lẫn **edge cases / lỗi** đã nêu trong Spec.

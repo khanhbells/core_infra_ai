@@ -20,16 +20,20 @@ Biến ý tưởng còn mơ hồ của người dùng thành **hợp đồng ngh
    - Đọc spec/tài liệu hiện có trong `docs/specs/`, `docs/glossary.md`, và **bắt buộc kiểm tra các ADR đang `ACCEPTED` trong `docs/adr/`** liên quan tới tính năng (vd: bảo mật, geofencing, trạng thái, thanh toán) để **không hỏi lại** và **không viết Spec mâu thuẫn với quyết định kiến trúc đã chốt**.
    - Tham khảo chi tiết quy trình tại `.agents/workflows/plan-feature.md` (nếu có trong workspace).
 
-2. **Chạy Clarify Gate (Hỏi làm rõ trước khi viết Spec):**
-   - Lọc ra **3–5 câu hỏi có độ đòn bẩy cao nhất** (mỗi câu hỏi phải ảnh hưởng trực tiếp đến DB, API, quyền hạn, edge case hoặc UX).
-   - Ưu tiên 5 nhóm câu hỏi:
+2. **Chạy Clarify Gate (Hỏi đúng điểm mơ hồ — không ép số lượng câu cố định):**
+   - **Tự lọc câu hỏi theo ngữ cảnh thực tế:** Với mỗi điểm băn khoăn, chỉ hỏi nếu câu trả lời làm thay đổi trực tiếp **DB, API, quyền hạn, edge case hoặc UX** mà chưa được chốt trong prompt hay `docs/adr/`/`docs/glossary.md`.
+   - **Không ép chỉ tiêu số câu:**
+     - **0 câu** nếu yêu cầu + ADR đã rõ hoàn toàn → đi thẳng sang bước soạn Spec.
+     - **1–2 câu** nếu chỉ còn vài điểm biên nhỏ (tuyệt đối không bịa thêm câu phụ cho "đủ số").
+     - **Nhiều hơn 5 câu** (gom theo nhóm chủ đề rõ ràng) nếu tính năng phức tạp thực sự có nhiều quyết định lớn cần chốt.
+   - Tham khảo 5 nhóm rủi ro hay bị mơ hồ nhất để rà soát:
      1. **Phạm vi & Out-of-scope:** Phần nào làm ngay ở bản này, phần nào để sau?
      2. **Vai trò & Quyền hạn:** Ai được thao tác? Khách chưa đăng nhập / Staff / Admin có gì khác?
      3. **Trạng thái & Edge cases:** Chuyện gì xảy ra khi bấm 2 lần liên tiếp, dữ liệu thiếu/hết hàng, hoặc nhiều người thao tác đồng thời?
      4. **Kênh phản hồi / UX:** Hiển thị tức thì (realtime/polling) hay tải lại trang? Cần xác nhận hay tự động?
      5. **Tác động hợp đồng:** Có thay đổi schema DB hoặc API hiện có không?
    - Kèm theo **đề xuất mặc định `(Khuyến nghị)`** cho từng câu để người dùng dễ chọn nhanh.
-   - **Dừng lại chờ người dùng trả lời** nếu yêu cầu ban đầu còn mơ hồ.
+   - **Dừng lại chờ người dùng trả lời** nếu còn câu hỏi cần chốt.
 
 3. **Soạn Feature Spec chuẩn:**
    - Dùng khuôn `.agents/templates/feature-spec.template.md` để ghi file vào `docs/specs/<NN>-<slug>.md`.

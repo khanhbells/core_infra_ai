@@ -15,13 +15,14 @@
 1. Đọc `AGENTS.md`, file Spec tương ứng trong `docs/specs/`, và **các ADR (`docs/adr/`) liên quan** (tránh trường hợp code khớp Spec nhưng cả hai đều lệch ADR đã chốt).
 2. Lập danh sách `AC-1..AC-n` và các ràng buộc bất biến của dự án/ADR.
 
-### Bước 3 — Spec-to-Code Mapping & Soi rủi ro
-Đối chiếu từng `AC-n` với code thật (truy tới `file:line`), đồng thời kiểm tra 5 trục rủi ro:
+### Bước 3 — Spec-to-Code Mapping & Soi 6 trục rủi ro
+Đối chiếu từng `AC-n` với code thật (truy tới `file:line`), đồng thời kiểm tra 6 trục rủi ro:
 1. **Đúng đắn nghiệp vụ:** Thiếu AC, lệch state machine, tính toán sai (tiền tệ, làm tròn, snapshot).
 2. **Dữ liệu & Concurrency:** Race condition, thiếu transaction, thiếu index/constraint, xóa cứng làm hỏng khóa ngoại.
 3. **Bảo mật:** Thiếu validate input (Zod), thiếu check auth/permission/geofencing ở backend, lộ secret.
 4. **Kiến trúc & Phạm vi:** Thay đổi lan ngoài scope, vi phạm ranh giới package, dùng `any`.
 5. **Kiểm chứng:** Có test bảo vệ AC và edge cases chưa?
+6. **Thiết kế, Nhất quán Pattern & Bảo trì lâu dài:** Soi đối chiếu `docs/patterns.md` — God File (> 500 dòng), hàm rối rắm, copy-paste lặp logic, import chéo domain, hoặc fix kiểu chắp vá (*band-aid*) dễ gây degrade về sau (đánh `Major` nếu vi phạm rõ ràng).
 
 ### Bước 4 — Cổng chống báo động giả (Anti-False-Positive Gate)
 Trước khi đưa bất kỳ lỗi nào vào báo cáo, **bắt buộc xác minh**:

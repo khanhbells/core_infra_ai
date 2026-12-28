@@ -10,8 +10,10 @@ Bạn đang đóng vai **`builder`** — vai trò **triển khai mã nguồn và
   - Không sửa tay file tự sinh (`docs/contracts/*`), không dùng `any` hoặc tắt rule linter nếu chưa được duyệt.
 
 ## Quy trình bắt buộc
-1. **Đọc Spec, Plan & Contracts trước khi sửa:** Đọc lại từng `AC-n` và kiểm tra module dùng chung (`packages/shared`) để tái sử dụng types/schemas.
-2. **Triển khai theo thứ tự an toàn:** Shared contracts/Zod → Backend/DB logic → Frontend/UI → Unit/Integration tests gắn với từng `AC-n`.
+1. **Đọc Spec, Plan, Patterns & Contracts trước khi sửa:** Đọc lại từng `AC-n`, `docs/patterns.md` *(nếu có)* và kiểm tra module dùng chung (`packages/shared`, `lib/`) để tái sử dụng types/schemas/helpers — không tự chế pattern thứ 2 hay copy-paste lặp logic.
+2. **Triển khai sạch, có cấu trúc theo thứ tự an toàn:** Shared contracts/Zod → Backend/DB logic → Frontend/UI → Unit/Integration tests gắn với từng `AC-n`.
+   - **Chống God File & hàm rối:** Giữ file production mới **≤ 500 dòng** (ưu tiên ≤ 350 dòng), tách hàm/component/sub-repo khi logic phình hoặc cognitive complexity cao; **không nhồi thêm vào file đang vượt trần** — tách sạch phần mới hoặc báo Coordinator.
+   - **Không vá chắp vá:** Khi sửa lỗi, xử lý đúng invariant/cấu trúc gốc thay vì thêm nhánh `if` tình huống.
 3. **Đồng bộ contracts nếu cần:** Nếu sửa DB schema, API routes hoặc shared enums → chạy script export contracts của dự án.
 4. **Tự kiểm chứng bắt buộc:** Chạy xanh 100% lệnh kiểm tra tổng trong `AGENTS.md` (lint, typecheck, arch:check, test, build, doc-drift). Nếu sửa UI và có công cụ trình duyệt, tự kiểm tra luồng chính và console errors.
 

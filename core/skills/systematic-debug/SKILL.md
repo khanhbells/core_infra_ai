@@ -28,9 +28,13 @@ Mục tiêu là **chứng minh nguyên nhân gốc (`file:line`)** rồi mới s
    - Kiểm tra từng giả thuyết bằng bằng chứng cụ thể (đọc toàn bộ hàm liên quan, kiểm tra type/schema/constraint, chạy test cô lập hoặc lệnh kiểm tra nhỏ).
    - Chỉ kết luận root cause khi chỉ rõ được **`file:line`**, **cơ chế gây lỗi**, và **điều kiện kích hoạt**.
 
-4. **Viết Regression Test → Sửa gốc tối thiểu (Fix & Lock):**
+4. **Cổng Structural Fix Gate → Viết Regression Test → Sửa gốc sạch (Fix & Lock):**
+   - **Kiểm tra Structural Fix vs Band-Aid Patch (trước khi sửa):** Tự trả lời 3 câu:
+     1. Cách sửa này **loại bỏ tận gốc nguyên nhân/khôi phục invariant** (type, schema, state machine, transaction/constraint) hay chỉ gắn thêm 1 nhánh `if` vá triệu chứng?
+     2. Có làm code phình/rối thêm hoặc phá chuẩn trong `docs/patterns.md` không?
+     3. **Quét các vị trí anh em (Sibling Sweep):** Các module/route/modal tương tự trong codebase có lặp cùng mẫu lỗi này không? Nếu có → sửa đồng bộ hoặc ghi rõ để xử lý gọn.
    - Viết trước **1 test case tái hiện đúng bug** và chạy xác nhận nó **FAIL** với đúng triệu chứng.
-   - Sửa đúng nguyên nhân gốc với thay đổi nhỏ nhất:
+   - Sửa đúng nguyên nhân gốc sạch sẽ, không chắp vá:
      - Không nuốt lỗi bằng `catch` rỗng.
      - Không né lỗi type bằng `any` hoặc tắt rule linter.
    - Chạy lại regression test (phải **PASS**) và chạy lệnh kiểm tra tổng trong `AGENTS.md` (vd: `pnpm check:all`).

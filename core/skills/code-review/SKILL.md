@@ -20,17 +20,18 @@ Review code theo bằng chứng xác thực — ưu tiên bắt đúng lỗi thi
    - Tham khảo quy trình đầy đủ tại `.agents/workflows/review-pr.md` (nếu có).
 
 2. **Tách tiêu chí kiểm tra trước khi soi code:**
-   - Đọc `AGENTS.md` (nắm các ràng buộc bất biến), file Spec tương ứng trong `docs/specs/`, và **các ADR (`docs/adr/`) liên quan** tới miền nghiệp vụ đang review (để bắt cả lỗi Spec bị lệch so với ADR!).
+   - Đọc `AGENTS.md` (nắm các ràng buộc bất biến), `docs/patterns.md` *(nếu có — chuẩn pattern & ngân sách kích thước)*, file Spec tương ứng trong `docs/specs/`, và **các ADR (`docs/adr/`) liên quan** tới miền nghiệp vụ đang review (để bắt cả lỗi Spec bị lệch so với ADR!).
    - Liệt kê rõ từng `AC-1..AC-n` và các bất biến từ ADR để làm checklist đối chiếu.
 
-3. **Spec-to-Code Mapping & Soi 5 trục rủi ro:**
+3. **Spec-to-Code Mapping & Soi 6 trục rủi ro:**
    - Map từng `AC-n` tới đúng `file:line` trong code và đánh dấu `PASS | FAIL | PARTIAL | MISSING`.
-   - Kiểm tra 5 nhóm rủi ro chính:
+   - Kiểm tra 6 nhóm rủi ro chính:
      1. **Đúng đắn nghiệp vụ:** Sai công thức, lệch state machine, vi phạm ràng buộc tiền tệ/snapshot.
      2. **Dữ liệu & Concurrency:** Race condition, thiếu transaction/constraint/index, xóa cứng gây hỏng dữ liệu lịch sử.
      3. **Bảo mật:** Thiếu validate input (Zod), kiểm tra quyền/geofencing chỉ ở frontend mà bỏ quên backend, lộ secret/`.env`.
-     4. **Phạm vi & Chất lượng:** Refactor lan ngoài scope, dùng `any`, tắt rule linter không lý do.
+     4. **Phạm vi & Chất lượng cơ bản:** Refactor lan ngoài scope, dùng `any`, tắt rule linter không lý do.
      5. **Kiểm chứng:** Thiếu test cho AC chính hoặc edge cases quan trọng.
+     6. **Thiết kế, Nhất quán Pattern & Bảo trì lâu dài (Design & Maintainability):** God File (> 500 dòng) hoặc nhồi thêm vào file đang phình, hàm phức tạp lồng nhiều tầng, copy-paste lặp logic giữa các module (vi phạm Rule of Three), import chéo phá ranh giới domain, hoặc fix bug kiểu **chắp vá triệu chứng (band-aid)** tạo nợ kỹ thuật. **Được quyền đánh `Major` (`REQUEST_CHANGES`)** khi phát hiện vi phạm rõ ràng.
 
 4. **Cổng chống báo động giả (Anti-False-Positive Gate):**
    - Trước khi ghi bất kỳ lỗi nào, **bắt buộc đọc toàn bộ file liên quan** (không kết luận vội chỉ từ vài dòng diff).

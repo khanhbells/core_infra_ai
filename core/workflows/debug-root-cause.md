@@ -22,10 +22,11 @@
    - **Tại sao nó xảy ra?**
    - **Tại sao trước đây không bị (hoặc bị trong điều kiện nào)?**
 
-### Bước 4 — Sửa gốc tối thiểu + Regression Test
-1. Viết **1 regression test tái hiện đúng lỗi** (chạy thấy **FAIL** trước khi sửa).
-2. Sửa đúng nguyên nhân gốc với thay đổi nhỏ nhất — không che giấu lỗi bằng `try/catch` rỗng hay ép kiểu `any`.
-3. Chạy lại regression test (phải **PASS**) và chạy lệnh kiểm tra tổng của dự án (`pnpm check:all`).
+### Bước 4 — Structural Fix Gate + Regression Test
+1. **Chống fix chắp vá (Structural Fix Gate):** Trước khi sửa, kiểm tra cách sửa có khôi phục đúng invariant (type, Zod, state machine, DB constraint) thay vì thêm nhánh `if` vá triệu chứng không, và rà nhanh các module anh em xem có lặp cùng mẫu lỗi không.
+2. Viết **1 regression test tái hiện đúng lỗi** (chạy thấy **FAIL** trước khi sửa).
+3. Sửa đúng nguyên nhân gốc sạch sẽ theo chuẩn `docs/patterns.md` — không che giấu lỗi bằng `try/catch` rỗng hay ép kiểu `any`.
+4. Chạy lại regression test (phải **PASS**) và chạy lệnh kiểm tra tổng của dự án (`pnpm check:all`).
 
 ### Bước 5 — Đóng vòng phản hồi (Prevent Recurrence)
 Sau khi fix xong:

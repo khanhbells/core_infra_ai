@@ -16,9 +16,9 @@
 3. Kiểm tra nhanh các file code liên quan (chỉ đọc, **chưa sửa code**).
 
 ### Bước 2 — Làm rõ điểm mơ hồ (Clarify Gate)
-1. Xác định những điểm chưa rõ có ảnh hưởng lớn đến **nghiệp vụ, phân quyền, trạng thái, dữ liệu, edge cases hoặc UX**.
-2. Đặt **3–5 câu hỏi ngắn gọn, đúng trọng tâm** cho người dùng — ưu tiên kèm đề xuất mặc định `(Khuyến nghị)` để người dùng chốt nhanh.
-3. **Dừng lại chờ câu trả lời** nếu còn mơ hồ ảnh hưởng tới hành vi sản phẩm. Không tự đoán các quyết định nghiệp vụ quan trọng.
+1. Xác định những điểm thật sự chưa rõ có ảnh hưởng trực tiếp đến **nghiệp vụ, phân quyền, trạng thái, dữ liệu, edge cases hoặc UX** (đã chốt trong prompt hoặc `docs/adr/` thì không hỏi lại).
+2. Đặt **đúng số lượng câu hỏi cần thiết theo ngữ cảnh** (có thể `0` câu nếu đã đủ rõ, `1–2` câu cho tính năng gọn, hoặc nhiều hơn nếu tính năng phức tạp — không bịa thêm câu cho đủ chỉ tiêu và không cắt bỏ điểm mơ hồ quan trọng), kèm đề xuất mặc định `(Khuyến nghị)` để người dùng chốt nhanh.
+3. **Dừng lại chờ câu trả lời** nếu còn điểm mơ hồ cần chốt. Không tự đoán các quyết định nghiệp vụ quan trọng.
 
 ### Bước 3 — Viết Feature Spec
 1. Dùng khuôn `.agents/templates/feature-spec.template.md` tạo file tại `docs/specs/<NN>-<feature-slug>.md`.

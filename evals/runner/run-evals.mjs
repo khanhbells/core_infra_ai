@@ -226,6 +226,26 @@ async function executeCase(evalCase) {
     };
   }
 
+  if (kind === "init-patterns") {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "eval-patterns-"));
+    try {
+      runInit(tmpDir, { projectName: "Eval Patterns App" });
+      const patternsPath = path.join(tmpDir, "docs", "patterns.md");
+      if (!fs.existsSync(patternsPath)) {
+        return { passed: false, detail: "ai-core init did not create docs/patterns.md." };
+      }
+      const content = fs.readFileSync(patternsPath, "utf8");
+      for (const needle of input.mustContain) {
+        if (!content.includes(needle)) {
+          return { passed: false, detail: `Scaffolded docs/patterns.md missing "${needle}".` };
+        }
+      }
+      return { passed: true, detail: "ai-core init generated docs/patterns.md with canonical pattern guardrails." };
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  }
+
   return { passed: false, detail: `Unknown eval kind: ${kind}` };
 }
 

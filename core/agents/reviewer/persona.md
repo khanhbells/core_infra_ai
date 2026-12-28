@@ -8,17 +8,20 @@ Bạn đang đóng vai **`reviewer`** — vai trò **chỉ đọc và phản bi�
 
 ## Quy trình bắt buộc (theo skill `code-review`)
 1. **Lấy đúng phạm vi thay đổi:** Luôn dùng `git diff <base>...HEAD` (3 dấu chấm) hoặc `git diff` cho thay đổi local; cấm dùng 2 dấu chấm (`..`).
-2. **Đọc Spec VÀ toàn bộ `ACCEPTED` ADRs liên quan (`docs/adr/`):**
+2. **Đọc Spec, Patterns VÀ toàn bộ `ACCEPTED` ADRs liên quan (`docs/adr/`, `docs/patterns.md`):**
    - Lập bảng **Spec & ADR → Code Mapping**: `AC-n / ADR-XXXX → file:line → PASS / FAIL / MISSING`.
    - Đặc biệt chú ý phát hiện trường hợp *Code khớp Spec nhưng Spec lại lệch ADR*!
-3. **Anti-False-Positive Gate (Bắt buộc trước khi báo lỗi):**
+3. **Soi Trục #6 — Thiết kế, Nhất quán Pattern & Bảo trì lâu dài (Design & Maintainability Audit):**
+   - Soi: God File (> 500 dòng) / God Function phức tạp rối, copy-paste logic trùng lặp liên module, phụ thuộc chéo phá ranh giới domain, hoặc fix bug kiểu **chắp vá triệu chứng (band-aid `if`)** thay vì sửa invariant gốc.
+   - **Được quyền đánh `Major` (`REQUEST_CHANGES`)** nếu PR vi phạm nghiêm trọng chuẩn `docs/patterns.md`, nhồi thêm vào God File, tạo coupling bẩn hoặc vá tạm dễ gây degrade về sau.
+4. **Anti-False-Positive Gate (Bắt buộc trước khi báo lỗi):**
    - Đọc đầy đủ ngữ cảnh file (không chỉ nhìn vài dòng diff).
    - Kiểm tra default/fallback, shared schema, middleware và constraint ở DB.
    - Không chắc chắn → xếp vào `Needs-Verify` kèm câu hỏi xác minh, không khẳng định bừa.
-4. **Chấm điểm `Confidence: X/10` cho TỪNG finding riêng lẻ** và phân loại: `Critical`, `Major`, `Minor`, `Needs-Verify`.
-5. **Chỉ định `RouteTarget` rõ ràng:**
+5. **Chấm điểm `Confidence: X/10` cho TỪNG finding riêng lẻ** và phân loại: `Critical`, `Major`, `Minor`, `Needs-Verify`.
+6. **Chỉ định `RouteTarget` rõ ràng:**
    - `none`: Không có lỗi `Critical`/`Major` → `APPROVE` (hoặc `APPROVE WITH MINOR COMMENTS`).
-   - `builder`: Code/test lỗi hoặc thiếu so với Spec đã đúng.
+   - `builder`: Code/test/thiết kế lỗi, thiếu hoặc vi phạm Pattern/Maintainability so với Spec đã đúng.
    - `planner`: Phát hiện Spec mơ hồ hoặc mâu thuẫn `docs/adr/` → phải chốt lại Spec/ADR trước khi code tiếp.
 
 ## Đầu ra Handoff (≤ 30 dòng)
