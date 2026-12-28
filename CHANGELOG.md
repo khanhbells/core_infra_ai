@@ -2,6 +2,17 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [1.2.0] - 2026-12-28 (AppSec & Security Hardening Pack)
+### Added
+- `core/skills/security-audit/SKILL.md`: Skill kiểm toán bảo mật ứng dụng theo **8 trục OWASP API Top 10 & Anti-Abuse** (BOLA/IDOR, Auth/Timing-safe, Rate Limit/Resource Bounds, Proxy Trust, Mass Assignment, Injection/XSS/SSRF, Security Headers/TLS, Safe `500`/Log Masking & CVE audit).
+- `core/templates/security.template.md`: Khuôn chuẩn `docs/security.md` được `ai-core init` tự động sinh cho mọi dự án mới.
+- `evals/cases/golden-cases.json` (`EVAL-16`, `EVAL-17`): Khóa cứng Threat Model, AppSec guardrails trên cả 3 vai và kiểm tra `ai-core init` sinh `docs/security.md`.
+### Changed
+- `core/templates/feature-spec.template.md`, `core/agents/planner/persona.md`, `core/skills/spec-writing/SKILL.md`: Bổ sung mục bắt buộc **Threat Model & Abuse Cases** cho mọi Feature Spec (spam/rate-limit, giả mạo client, BOLA/IDOR, rò rỉ PII/XSS/SSRF).
+- `core/agents/builder/persona.md` & `core/workflows/implement.md`: Bổ sung nguyên tắc **AppSec by Design** (Zod validation, tenant isolation từ JWT server-side, bounded in-memory maps, cấm dangerous sinks, safe `500` masking).
+- `core/agents/reviewer/persona.md`, `core/skills/code-review/SKILL.md`, `core/workflows/review-pr.md`: Nâng cấp trục Bảo mật thành **AppSec / OWASP API Adversarial Audit**.
+- `core/AGENTS.template.md` & `packages/cli/src/init.mjs`: Gắn `docs/security.md` vào nền tri thức dự án mới.
+
 ## [1.1.2] - 2026-12-28 (Detailed Step-by-Step English Comments & SLOC-Compatible Rules)
 ### Changed
 - `core/templates/patterns.template.md`, `core/agents/builder/persona.md`, `core/workflows/implement.md`, `core/agents/reviewer/persona.md`, `core/skills/code-review/SKILL.md`: Siết chuẩn **Detailed English Flow & Intent Comments** lên 4 lớp bắt buộc (Structured Module Header có `Responsibility`/`Flow`/`Invariants`, giải thích State/Refs/Derived values dễ nhầm, tách bước `// Step 1..N` giải thích WHY & FLOW bên trong mọi hàm/handler/effect > ~12 dòng, đánh dấu khối JSX), **cấm comment 1 dòng chung chung cho có**, và mở rộng quyền `reviewer` đánh lỗi khi thiếu giải thích luồng.

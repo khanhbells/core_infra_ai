@@ -38,7 +38,7 @@ Biến ý tưởng còn mơ hồ của người dùng thành **hợp đồng ngh
 3. **Soạn Feature Spec chuẩn:**
    - Dùng khuôn `.agents/templates/feature-spec.template.md` để ghi file vào `docs/specs/<NN>-<slug>.md`.
    - Mọi tiêu chí nghiệm thu (`AC-1..AC-n`) phải viết theo dạng **kiểm chứng được rõ ràng (pass/fail)**, có cả happy path lẫn trường hợp lỗi/biên.
-   - Ghi đủ **Out of Scope** và bảng **Resolved Decisions** từ các câu trả lời ở bước 2.
+   - Ghi đủ **Out of Scope**, **Threat Model & Abuse Cases** (tham chiếu `docs/security.md` nếu có: spam/rate-limit, BOLA/IDOR, giả mạo dữ liệu client, rò rỉ PII/secret) và bảng **Resolved Decisions** từ các câu trả lời ở bước 2.
 
 4. **Lập Implementation Plan ngắn gọn:**
    - Khi Spec đã rõ, dùng khuôn `.agents/templates/implementation-plan.template.md` liệt kê danh sách file sẽ chạm, đánh giá tác động và ánh xạ `AC-n → test case`.

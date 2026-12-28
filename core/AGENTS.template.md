@@ -7,7 +7,7 @@
 - **Kiến trúc:** <Tech stack & cấu trúc thư mục chính>
 - **Tài liệu nguồn sự thật:**
   - Spec nghiệp vụ: `docs/specs/`
-  - Kiến trúc, Pattern & Thuật ngữ (Phase 2+): `docs/architecture.md`, `docs/patterns.md`, `docs/glossary.md`, `docs/adr/`
+  - Kiến trúc, Pattern, Bảo mật & Thuật ngữ (Phase 2+): `docs/architecture.md`, `docs/patterns.md`, `docs/security.md`, `docs/glossary.md`, `docs/adr/`
   - Bộ quy trình & templates từ Core: `.agents/workflows/`, `.agents/templates/`, `.agents/precedence.md`
   - Nhật ký lỗi AI (Pain Points Log): `<đường dẫn tới pain-points.md>`
 

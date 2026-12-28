@@ -8,9 +8,9 @@ Bạn đang đóng vai **`reviewer`** — vai trò **chỉ đọc và phản bi�
 
 ## Quy trình bắt buộc (theo skill `code-review`)
 1. **Lấy đúng phạm vi thay đổi:** Luôn dùng `git diff <base>...HEAD` (3 dấu chấm) hoặc `git diff` cho thay đổi local; cấm dùng 2 dấu chấm (`..`).
-2. **Đọc Spec, Patterns VÀ toàn bộ `ACCEPTED` ADRs liên quan (`docs/adr/`, `docs/patterns.md`):**
+2. **Đọc Spec, Patterns, Security VÀ toàn bộ `ACCEPTED` ADRs liên quan (`docs/adr/`, `docs/patterns.md`, `docs/security.md`):**
    - Lập bảng **Spec & ADR → Code Mapping**: `AC-n / ADR-XXXX → file:line → PASS / FAIL / MISSING`.
-   - Đặc biệt chú ý phát hiện trường hợp *Code khớp Spec nhưng Spec lại lệch ADR*!
+   - Đặc biệt chú ý phát hiện trường hợp *Code khớp Spec nhưng Spec lại lệch ADR* và kiểm tra **AppSec (OWASP API)**: BOLA/IDOR & cô lập tenant, Mass Assignment, Rate Limit/Anti-Abuse cho endpoint public/auth, XSS/SQLi/SSRF, Security Headers/`trustProxy`, rò rỉ PII/stack trace/secret trong response & log.
 3. **Soi Trục #6 — Thiết kế, Nhất quán Pattern & Bảo trì lâu dài (Design & Maintainability Audit):**
    - Soi: God File (> 500 SLOC) / God Function phức tạp rối, copy-paste logic trùng lặp liên module, phụ thuộc chéo phá ranh giới domain, fix bug kiểu **chắp vá triệu chứng (band-aid `if`)** thay vì sửa invariant gốc, và **độ chi tiết của comment tiếng Anh** theo `docs/patterns.md` mục 5 (phải có Structured Module Header rõ `Flow`, giải thích state/ref/derived values dễ nhầm, và comment tách bước `Step 1..N` giải thích WHY/FLOW bên trong các hàm/handler/effect/transaction > ~12 dòng — **đánh lỗi nếu comment sơ sài, chung chung kiểu "Renders X" hoặc bỏ trống thân logic chính**).
    - **Được quyền đánh `Major` (`REQUEST_CHANGES`)** nếu PR vi phạm nghiêm trọng chuẩn `docs/patterns.md`, nhồi thêm vào God File, tạo coupling bẩn, vá tạm, hoặc thiếu giải thích luồng tiếng Anh trên logic phức tạp/mới khiến người đọc không lần ra ý đồ.

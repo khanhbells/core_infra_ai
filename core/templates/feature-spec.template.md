@@ -38,12 +38,18 @@
 - **Ràng buộc nghiệp vụ bất biến:** <Ví dụ: tiền tệ số nguyên, snapshot bất biến, soft delete...>
 - **Lỗi mạng / Dự phòng (Fallback):** <Hành vi khi thiếu kết nối / quyền thiết bị...>
 
-## 7. Hợp đồng API / DB bị ảnh hưởng (Contracts Impact)
+## 7. Mô hình đe dọa & Tình huống quấy phá (Threat Model & Abuse Cases)
+> Bắt buộc rà soát cho mọi endpoint mới (đặc biệt public API, auth, thanh toán, URL/file ngoài). Tham khảo `docs/security.md`.
+- **Spam / Quấy phá / DoS:** <Ví dụ: Kẻ xấu gọi lặp 500 request/phút hoặc gửi payload lớn → cần Rate Limit, giới hạn số bản ghi/phiên, `bodyLimit`?>
+- **Giả mạo dữ liệu Client / Leo thang đặc quyền (BOLA/IDOR/Mass Assignment):** <Ví dụ: Gửi `storeId`/`role`/`price` giả hoặc đoán ID tuần tự → chặn ở backend thế nào?>
+- **Rò rỉ dữ liệu & Bề mặt tiêm mã (XSS / SQLi / SSRF / PII):** <URL/input nào cần validate chặt? Dữ liệu nhạy cảm nào tuyệt đối không trả ra API hoặc ghi log?>
+
+## 8. Hợp đồng API / DB bị ảnh hưởng (Contracts Impact)
 - **DB:** <Bảng / cột / index mới hoặc thay đổi, hoặc "Không đổi schema">
 - **API:** <Endpoint, method, request/response shape chính, status codes>
 - **Shared types/schemas:** <Schema dùng chung cần thêm/sửa>
 
-## 8. Câu hỏi mở đã chốt (Resolved Decisions)
+## 9. Câu hỏi mở đã chốt (Resolved Decisions)
 | Câu hỏi mơ hồ ban đầu | Quyết định đã chốt | Lý do ngắn |
 |---|---|---|
 | <Câu hỏi 1> | <Quyết định> | <Lý do> |

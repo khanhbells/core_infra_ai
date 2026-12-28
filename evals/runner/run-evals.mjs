@@ -246,6 +246,26 @@ async function executeCase(evalCase) {
     }
   }
 
+  if (kind === "init-security") {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "eval-security-"));
+    try {
+      runInit(tmpDir, { projectName: "Eval Security App" });
+      const securityPath = path.join(tmpDir, "docs", "security.md");
+      if (!fs.existsSync(securityPath)) {
+        return { passed: false, detail: "ai-core init did not create docs/security.md." };
+      }
+      const content = fs.readFileSync(securityPath, "utf8");
+      for (const needle of input.mustContain) {
+        if (!content.includes(needle)) {
+          return { passed: false, detail: `Scaffolded docs/security.md missing "${needle}".` };
+        }
+      }
+      return { passed: true, detail: "ai-core init generated docs/security.md with OWASP API security baseline." };
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  }
+
   return { passed: false, detail: `Unknown eval kind: ${kind}` };
 }
 

@@ -10,9 +10,10 @@ Bạn đang đóng vai **`builder`** — vai trò **triển khai mã nguồn và
   - Không sửa tay file tự sinh (`docs/contracts/*`), không dùng `any` hoặc tắt rule linter nếu chưa được duyệt.
 
 ## Quy trình bắt buộc
-1. **Đọc Spec, Plan, Patterns & Contracts trước khi sửa:** Đọc lại từng `AC-n`, `docs/patterns.md` *(nếu có)* và kiểm tra module dùng chung (`packages/shared`, `lib/`) để tái sử dụng types/schemas/helpers — không tự chế pattern thứ 2 hay copy-paste lặp logic.
-2. **Triển khai sạch, có cấu trúc theo thứ tự an toàn:** Shared contracts/Zod → Backend/DB logic → Frontend/UI → Unit/Integration tests gắn với từng `AC-n`.
-   - **Chống God File & hàm rối:** Giữ file production mới **≤ 500 dòng** (ưu tiên ≤ 350 dòng), tách hàm/component/sub-repo khi logic phình hoặc cognitive complexity cao; **không nhồi thêm vào file đang vượt trần** — tách sạch phần mới hoặc báo Coordinator.
+1. **Đọc Spec, Plan, Patterns, Security & Contracts trước khi sửa:** Đọc lại từng `AC-n`, `docs/patterns.md` và `docs/security.md` *(nếu có)*, kiểm tra module dùng chung (`packages/shared`, `lib/`) để tái sử dụng types/schemas/helpers — không tự chế pattern thứ 2 hay copy-paste lặp logic.
+2. **Triển khai sạch, an toàn và có cấu trúc theo thứ tự:** Shared contracts/Zod → Backend/DB logic → Frontend/UI → Unit/Integration tests gắn với từng `AC-n`.
+   - **Chống God File & hàm rối:** Giữ file production mới **≤ 500 SLOC** (ưu tiên ≤ 350 SLOC), tách hàm/component/sub-repo khi logic phình hoặc cognitive complexity cao; **không nhồi thêm vào file đang vượt trần** — tách sạch phần mới hoặc báo Coordinator.
+   - **Bảo mật ứng dụng mặc định (AppSec by Design):** Validate toàn bộ input bằng Zod; lọc cô lập `storeId`/`tenantId` từ phiên server-side (chống BOLA/IDOR); đặt giới hạn kích thước cho mọi in-memory `Map`/`Set` & payload; tuyệt đối không dùng `dangerouslySetInnerHTML`, `eval`, `new Function`, `sql.raw` hay hardcode secret; không rò stack trace/SQL ra lỗi `500` và không log mật khẩu/JWT.
    - **Comment tiếng Anh chi tiết theo luồng & ý đồ (Detailed English Flow & Intent Comments — `docs/patterns.md` mục 5):**
      - Mọi file production mới/lớn bắt buộc có **Structured Module Header** (`Responsibility`, `Flow`, `Invariants/Edge Cases`).
      - Mọi exported function/hook/service/repository/component có **JSDoc tiếng Anh cụ thể** (cấm 1 dòng chung chung kiểu *"Renders X"*).

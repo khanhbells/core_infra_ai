@@ -19,7 +19,7 @@
 Đối chiếu từng `AC-n` với code thật (truy tới `file:line`), đồng thời kiểm tra 6 trục rủi ro:
 1. **Đúng đắn nghiệp vụ:** Thiếu AC, lệch state machine, tính toán sai (tiền tệ, làm tròn, snapshot).
 2. **Dữ liệu & Concurrency:** Race condition, thiếu transaction, thiếu index/constraint, xóa cứng làm hỏng khóa ngoại.
-3. **Bảo mật:** Thiếu validate input (Zod), thiếu check auth/permission/geofencing ở backend, lộ secret.
+3. **Bảo mật ứng dụng (AppSec / OWASP API):** Validate input (Zod), BOLA/IDOR & cô lập tenant, Mass Assignment, Rate Limit/Anti-Abuse & bounded caches, XSS/SQLi/SSRF, Security Headers/`trustProxy`, và không rò secret/PII/stack trace (`docs/security.md`).
 4. **Kiến trúc & Phạm vi:** Thay đổi lan ngoài scope, vi phạm ranh giới package, dùng `any`.
 5. **Kiểm chứng:** Có test bảo vệ AC và edge cases chưa?
 6. **Thiết kế, Nhất quán Pattern & Bảo trì lâu dài:** Soi đối chiếu `docs/patterns.md` — God File (> 500 dòng), hàm rối rắm, copy-paste lặp logic, import chéo domain, hoặc fix kiểu chắp vá (*band-aid*) dễ gây degrade về sau (đánh `Major` nếu vi phạm rõ ràng).

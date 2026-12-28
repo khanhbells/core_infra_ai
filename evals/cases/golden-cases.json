@@ -1,6 +1,6 @@
 {
-  "version": "1.1.2",
-  "description": "Golden Evals Suite for core_infra_ai (15 deterministic regression cases grounded in real pain-points from Phases 0-7 & v1.1.x Maintainability/Readability Pack).",
+  "version": "1.2.0",
+  "description": "Golden Evals Suite for core_infra_ai (17 deterministic regression cases grounded in Phases 0-7, Maintainability, Detailed English Comments & AppSec Hardening).",
   "cases": [
     {
       "id": "EVAL-01",
@@ -188,6 +188,33 @@
           { "file": "core/skills/code-review/SKILL.md", "mustContain": ["Structured Module Header", "Step 1..N"] },
           { "file": "core/AGENTS.template.md", "mustContain": ["Comment tiếng Anh"] }
         ]
+      }
+    },
+    {
+      "id": "EVAL-16",
+      "category": "security-harness",
+      "title": "All 3 roles, Feature Spec template, and security-audit skill enforce OWASP API AppSec & Threat Model / Abuse Cases",
+      "origin": "v1.2.0 AppSec & Security Hardening Pack",
+      "kind": "skill-contract",
+      "input": {
+        "checks": [
+          { "file": "core/skills/security-audit/SKILL.md", "mustContain": ["OWASP API Top 10", "BOLA", "Rate Limit", "Referrer-Policy"] },
+          { "file": "core/templates/feature-spec.template.md", "mustContain": ["Threat Model & Abuse Cases", "Mass Assignment"] },
+          { "file": "core/agents/planner/persona.md", "mustContain": ["docs/security.md", "Threat Model & Abuse Cases"] },
+          { "file": "core/agents/builder/persona.md", "mustContain": ["AppSec by Design", "dangerouslySetInnerHTML"] },
+          { "file": "core/agents/reviewer/persona.md", "mustContain": ["docs/security.md", "OWASP API", "BOLA/IDOR"] },
+          { "file": "core/skills/code-review/SKILL.md", "mustContain": ["AppSec / OWASP API", "BOLA/IDOR", "security-audit"] }
+        ]
+      }
+    },
+    {
+      "id": "EVAL-17",
+      "category": "security-harness",
+      "title": "ai-core init scaffolds docs/security.md from core/templates/security.template.md for every new project",
+      "origin": "v1.2.0 Canonical AppSec Onboarding",
+      "kind": "init-security",
+      "input": {
+        "mustContain": ["OWASP API Top 10", "Rate Limit", "trustProxy", "Referrer-Policy", "ARCH-09"]
       }
     }
   ]

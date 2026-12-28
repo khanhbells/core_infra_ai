@@ -1,14 +1,14 @@
-# core_infra_ai (`v1.1.2`)
+# core_infra_ai (`v1.2.0`)
 
 Bộ khung hạ tầng AI tái sử dụng (Core AI Infrastructure Framework) dành cho các dự án Vibe Coding, ưu tiên chuẩn mở (`AGENTS.md`, `SKILL.md`, Lifecycle Hooks, MCP) và Antigravity.
 
 ## Nguyên tắc
 1. **Deterministic trước, Prompt sau:** Linter / Typecheck / Hooks / Tests / Golden Evals trước quy tắc bằng chữ.
 2. **Progressive Disclosure:** Chỉ nạp luôn `AGENTS.md` gọn nhẹ (≤ 120 dòng); `SKILL.md` chỉ nạp metadata (`name`, `description`) lúc khởi động; `workflows/` và `templates/` nạp theo nhu cầu (on-demand).
-3. **Tách biệt Core và Project Overlay:** `core_infra_ai` chỉ chứa quy trình, khuôn mẫu, CLI, Evals và MCP starter tái sử dụng; đặc thù từng dự án (`AGENTS.md`, `docs/specs/`, `docs/patterns.md`, `docs/glossary.md`, `docs/adr/`, `.agents/plugins/`) sống riêng ở dự án đó.
+3. **Tách biệt Core và Project Overlay:** `core_infra_ai` chỉ chứa quy trình, khuôn mẫu, CLI, Evals và MCP starter tái sử dụng; đặc thù từng dự án (`AGENTS.md`, `docs/specs/`, `docs/patterns.md`, `docs/security.md`, `docs/glossary.md`, `docs/adr/`, `.agents/plugins/`) sống riêng ở dự án đó.
 4. **Dogfooding & Eval-Driven:** Mọi thành phần đều được kiểm chứng thực tế trên dự án chuột bạch (`ordering_at_table`) và bảo vệ bằng bộ Golden Evals định lượng.
 
-## Cấu trúc (`v1.1.0`)
+## Cấu trúc (`v1.2.0`)
 
 ```text
 core_infra_ai/
@@ -22,14 +22,14 @@ core_infra_ai/
 │   ├── precedence.md             # Bảng thứ tự ưu tiên 4 tầng (T0 → T3)
 │   ├── agents/                   # 3 vai trò lõi (planner, builder, reviewer), handoff-contract & tests
 │   ├── hooks/                    # PreToolUse guard, PostToolUse Biome lint, hooks.json & unit tests
-│   ├── templates/                # 6 khuôn chuẩn (feature-spec, implementation-plan, adr, code-review, pr, patterns)
+│   ├── templates/                # 7 khuôn chuẩn (spec, plan, adr, review, pr, patterns, security)
 │   ├── workflows/                # 4 quy trình (plan-feature, implement, debug-root-cause, review-pr)
-│   └── skills/                   # 6 skills chuẩn mở SKILL.md
+│   └── skills/                   # 7 skills chuẩn mở SKILL.md (+ security-audit)
 ├── packages/
 │   ├── cli/                      # `ai-core` CLI 0-dep: init / sync / doctor / rollback + tests
 │   └── mcp-starter/              # MCP Server 0-dep: Stdio + Streamable HTTP, Policy, SQL Guard, 2-Tier Memory
 ├── evals/
-│   ├── cases/golden-cases.json   # 14 Golden Cases rút từ pain-points thực tế
+│   ├── cases/golden-cases.json   # 17 Golden Cases rút từ pain-points thực tế & AppSec
 │   └── runner/                   # Eval runner định lượng + test suite
 ├── scripts/
 │   └── sync-to-project.sh        # Wrapper tương thích ngược gọi `ai-core sync`
