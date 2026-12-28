@@ -37,3 +37,4 @@
 - <Ràng buộc 1 — ví dụ: tiền tệ số nguyên, múi giờ UTC...>
 - <Ràng buộc 2 — ví dụ: bất biến dữ liệu lịch sử / snapshot...>
 - <Ràng buộc 3 — ví dụ: bảo mật, validation server-side, không commit `.env`...>
+- **Comment tiếng Anh rõ ý đồ & luồng:** Mọi module mới/lớn, hàm/component export chính và đoạn logic/lock/guard không hiển nhiên phải có comment tiếng Anh giải thích *why & flow* (xem `docs/patterns.md`; cấm comment thừa lặp lại cú pháp).

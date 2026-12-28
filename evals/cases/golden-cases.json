@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "description": "Golden Evals Suite for core_infra_ai (14 deterministic regression cases grounded in real pain-points from Phases 0-7 & v1.1.0 Maintainability Pack).",
+  "version": "1.1.2",
+  "description": "Golden Evals Suite for core_infra_ai (15 deterministic regression cases grounded in real pain-points from Phases 0-7 & v1.1.x Maintainability/Readability Pack).",
   "cases": [
     {
       "id": "EVAL-01",
@@ -171,7 +171,23 @@
       "origin": "v1.1.0 Canonical Pattern Onboarding",
       "kind": "init-patterns",
       "input": {
-        "mustContain": ["Rule of Three", "500", "Band-Aid"]
+        "mustContain": ["Rule of Three", "500", "Band-Aid", "Detailed English Flow & Intent Comments", "Step 1"]
+      }
+    },
+    {
+      "id": "EVAL-15",
+      "category": "process-regression",
+      "title": "Builder, Reviewer, Implement workflow, and AGENTS.template enforce detailed step-by-step English intent/flow code comments",
+      "origin": "v1.1.2 Detailed English Flow & Readability Standard",
+      "kind": "skill-contract",
+      "input": {
+        "checks": [
+          { "file": "core/agents/builder/persona.md", "mustContain": ["Detailed English Flow & Intent Comments", "Structured Module Header", "Step 1..N"] },
+          { "file": "core/workflows/implement.md", "mustContain": ["Detailed English Comments", "Step 1..N"] },
+          { "file": "core/agents/reviewer/persona.md", "mustContain": ["Structured Module Header", "Step 1..N"] },
+          { "file": "core/skills/code-review/SKILL.md", "mustContain": ["Structured Module Header", "Step 1..N"] },
+          { "file": "core/AGENTS.template.md", "mustContain": ["Comment tiếng Anh"] }
+        ]
       }
     }
   ]

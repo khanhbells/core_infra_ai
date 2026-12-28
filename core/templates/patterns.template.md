@@ -29,3 +29,20 @@
 ## 4. Tái sử dụng & Chống chắp vá (Rule of Three & Structural Fix)
 - **Rule of Three:** Logic lặp ở 2 chỗ thì cân nhắc; lặp từ **≥ 3 chỗ** (hoặc dùng chung giữa **≥ 2 domain**) thì **bắt buộc trích về `lib/` hoặc `packages/shared/`**. Không tạo abstraction rườm rà cho logic chỉ dùng 1 lần.
 - **Chống fix chắp vá (No Band-Aid Patches):** Khi sửa bug, luôn ưu tiên khôi phục đúng invariant (type, Zod schema, DB constraint, state machine) thay vì gắn thêm `if` vá triệu chứng.
+
+## 5. Chuẩn Comment Code bằng Tiếng Anh (Detailed English Flow & Intent Comments)
+- **Ngôn ngữ & Mục tiêu:** Toàn bộ comment trong source code viết bằng **tiếng Anh chi tiết, rõ ràng** sao cho người đọc (dù chưa đọc Spec) chỉ cần đọc comment trong file là nắm trọn **luồng chạy, ý đồ thiết kế, lý do chọn giải pháp và các edge cases**. *(Lưu ý: `ARCH-06` chỉ đếm dòng code thực SLOC, không phạt dòng comment.)*
+- **Bắt buộc có đủ 4 lớp comment cụ thể (CẤM viết 1 dòng chung chung cho có):**
+  1. **Structured Module Header (đầu mỗi file production mới/lớn):**
+     - `Responsibility`: File này sở hữu nghiệp vụ/phần nào.
+     - `Data / Control Flow`: Luồng dữ liệu đi qua file (`Input -> Validation -> State/DB -> Side Effect/Output`).
+     - `Key Invariants / Edge Cases`: Các bất biến hoặc bẫy đã được xử lý trong file.
+  2. **State, Refs & Derived Values:** Giải thích mục đích các `useState`, `useRef`, `useMemo` hoặc cấu trúc dữ liệu không hiển nhiên — đặc biệt khi có 2 biến dễ nhầm (vd: giá trị *preview* đã clamp vs giá trị *exact* từ user input) hoặc cơ chế tín hiệu cha-con.
+  3. **Step-by-Step Flow bên trong mọi hàm / handler / `useEffect` / transaction (> ~12 dòng):**
+     - Viết JSDoc đầy đủ cho mọi hàm/hook/service/repository/component export (mục đích, hành vi, side-effects, nhánh lỗi).
+     - Bên trong thân hàm, chia rõ các bước theo trình tự (`// Step 1: ...`, `// Step 2: ...`, `// Step 3: ...`) giải thích **bước đó làm gì trong luồng nghiệp vụ và TẠI SAO phải làm theo thứ tự đó** (lock `FOR UPDATE`, retry token, `23505`, `401`/`403` vs validation error, `StrictMode` cleanup, `wasOpenRef`/`seqRef`).
+  4. **UI Section Markers (React JSX):** Đánh dấu từng khối giao diện chính (`{/* Section 1: ... */}`) nêu rõ vai trò tương tác của người dùng.
+- **Chuẩn ĐẠT vs KHÔNG ĐẠT:**
+  - ❌ **KHÔNG ĐẠT (quá chung chung / thiếu luồng):** `/** Renders the Geofencing card. */` rồi bỏ trống hoàn toàn thân `handleSubmit` và `useEffect`.
+  - ❌ **KHÔNG ĐẠT (rác cú pháp):** `// Set loading true` ngay trên `setLoading(true);`.
+  - ✅ **ĐẠT (chi tiết, bám luồng & ý đồ):** Giải thích rõ luồng 2 chiều, lý do chọn ref thay vì state, lý do auto-expand panel khi submit báo lỗi tọa độ, và vì sao chỉ `panTo` khi ghim nằm ngoài viewport hiện tại.

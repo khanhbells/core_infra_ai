@@ -31,7 +31,7 @@ Review code theo bằng chứng xác thực — ưu tiên bắt đúng lỗi thi
      3. **Bảo mật:** Thiếu validate input (Zod), kiểm tra quyền/geofencing chỉ ở frontend mà bỏ quên backend, lộ secret/`.env`.
      4. **Phạm vi & Chất lượng cơ bản:** Refactor lan ngoài scope, dùng `any`, tắt rule linter không lý do.
      5. **Kiểm chứng:** Thiếu test cho AC chính hoặc edge cases quan trọng.
-     6. **Thiết kế, Nhất quán Pattern & Bảo trì lâu dài (Design & Maintainability):** God File (> 500 dòng) hoặc nhồi thêm vào file đang phình, hàm phức tạp lồng nhiều tầng, copy-paste lặp logic giữa các module (vi phạm Rule of Three), import chéo phá ranh giới domain, hoặc fix bug kiểu **chắp vá triệu chứng (band-aid)** tạo nợ kỹ thuật. **Được quyền đánh `Major` (`REQUEST_CHANGES`)** khi phát hiện vi phạm rõ ràng.
+     6. **Thiết kế, Nhất quán Pattern & Bảo trì lâu dài (Design & Maintainability):** God File (> 500 SLOC) hoặc nhồi thêm vào file đang phình, hàm phức tạp lồng nhiều tầng, copy-paste lặp logic giữa các module (vi phạm Rule of Three), import chéo phá ranh giới domain, fix bug kiểu **chắp vá triệu chứng (band-aid)** tạo nợ kỹ thuật, hoặc **English comments quá sơ sài/chung chung** không đạt `docs/patterns.md` mục 5 (thiếu Structured Module Header rõ `Flow`, thiếu giải thích state/derived values dễ nhầm, hoặc thiếu comment bước `Step 1..N` giải thích WHY/FLOW bên trong các handler/effect/transaction > ~12 dòng). **Được quyền đánh `Major` (`REQUEST_CHANGES`)** khi phát hiện vi phạm rõ ràng.
 
 4. **Cổng chống báo động giả (Anti-False-Positive Gate):**
    - Trước khi ghi bất kỳ lỗi nào, **bắt buộc đọc toàn bộ file liên quan** (không kết luận vội chỉ từ vài dòng diff).

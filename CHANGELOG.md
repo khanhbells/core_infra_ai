@@ -2,6 +2,16 @@
 
 Mọi thay đổi đáng chú ý của `core_infra_ai` được ghi nhận tại đây theo Semantic Versioning.
 
+## [1.1.2] - 2026-12-28 (Detailed Step-by-Step English Comments & SLOC-Compatible Rules)
+### Changed
+- `core/templates/patterns.template.md`, `core/agents/builder/persona.md`, `core/workflows/implement.md`, `core/agents/reviewer/persona.md`, `core/skills/code-review/SKILL.md`: Siết chuẩn **Detailed English Flow & Intent Comments** lên 4 lớp bắt buộc (Structured Module Header có `Responsibility`/`Flow`/`Invariants`, giải thích State/Refs/Derived values dễ nhầm, tách bước `// Step 1..N` giải thích WHY & FLOW bên trong mọi hàm/handler/effect > ~12 dòng, đánh dấu khối JSX), **cấm comment 1 dòng chung chung cho có**, và mở rộng quyền `reviewer` đánh lỗi khi thiếu giải thích luồng.
+- `evals/cases/golden-cases.json`: Cập nhật `EVAL-14` & `EVAL-15` khóa chặt chuẩn `Structured Module Header` và `Step 1..N` trên cả `builder`, `reviewer`, `implement` và `patterns.template.md`.
+
+## [1.1.1] - 2026-12-28 (High-Signal English Code Comments Standard)
+### Changed
+- `core/templates/patterns.template.md`, `core/AGENTS.template.md`, `core/agents/builder/persona.md`, `core/workflows/implement.md`, `core/agents/reviewer/persona.md`, `core/skills/code-review/SKILL.md`: Bổ sung chuẩn viết **comment tiếng Anh rõ ý đồ & luồng (High-Signal English Comments)** gồm 3 lớp (Module header 2–5 dòng, JSDoc cho exported functions/hooks/components, và inline WHY/FLOW cho nghiệp vụ/lock/guard phức tạp), kèm quy tắc chống comment rác lặp cú pháp và kiểm tra ở Trục #6 của `reviewer`.
+- `evals/cases/golden-cases.json`: Bổ sung `EVAL-15` và cập nhật `EVAL-14` khóa cứng chuẩn English Comments cho mọi dự án mới.
+
 ## [1.1.0] - 2026-12-28 (Clean Architecture & Long-Term Maintainability Pack)
 ### Added
 - `core/templates/patterns.template.md`: Khuôn chuẩn `docs/patterns.md` (ngân sách file ≤ 500 dòng, hàm complexity ≤ 20, Backend 3 lớp + Result union + Domain Isolation, Frontend Thin Container + Functional Core, Rule of Three, Anti-Band-Aid).

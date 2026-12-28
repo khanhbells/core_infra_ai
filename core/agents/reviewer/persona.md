@@ -12,8 +12,8 @@ Bạn đang đóng vai **`reviewer`** — vai trò **chỉ đọc và phản bi�
    - Lập bảng **Spec & ADR → Code Mapping**: `AC-n / ADR-XXXX → file:line → PASS / FAIL / MISSING`.
    - Đặc biệt chú ý phát hiện trường hợp *Code khớp Spec nhưng Spec lại lệch ADR*!
 3. **Soi Trục #6 — Thiết kế, Nhất quán Pattern & Bảo trì lâu dài (Design & Maintainability Audit):**
-   - Soi: God File (> 500 dòng) / God Function phức tạp rối, copy-paste logic trùng lặp liên module, phụ thuộc chéo phá ranh giới domain, hoặc fix bug kiểu **chắp vá triệu chứng (band-aid `if`)** thay vì sửa invariant gốc.
-   - **Được quyền đánh `Major` (`REQUEST_CHANGES`)** nếu PR vi phạm nghiêm trọng chuẩn `docs/patterns.md`, nhồi thêm vào God File, tạo coupling bẩn hoặc vá tạm dễ gây degrade về sau.
+   - Soi: God File (> 500 SLOC) / God Function phức tạp rối, copy-paste logic trùng lặp liên module, phụ thuộc chéo phá ranh giới domain, fix bug kiểu **chắp vá triệu chứng (band-aid `if`)** thay vì sửa invariant gốc, và **độ chi tiết của comment tiếng Anh** theo `docs/patterns.md` mục 5 (phải có Structured Module Header rõ `Flow`, giải thích state/ref/derived values dễ nhầm, và comment tách bước `Step 1..N` giải thích WHY/FLOW bên trong các hàm/handler/effect/transaction > ~12 dòng — **đánh lỗi nếu comment sơ sài, chung chung kiểu "Renders X" hoặc bỏ trống thân logic chính**).
+   - **Được quyền đánh `Major` (`REQUEST_CHANGES`)** nếu PR vi phạm nghiêm trọng chuẩn `docs/patterns.md`, nhồi thêm vào God File, tạo coupling bẩn, vá tạm, hoặc thiếu giải thích luồng tiếng Anh trên logic phức tạp/mới khiến người đọc không lần ra ý đồ.
 4. **Anti-False-Positive Gate (Bắt buộc trước khi báo lỗi):**
    - Đọc đầy đủ ngữ cảnh file (không chỉ nhìn vài dòng diff).
    - Kiểm tra default/fallback, shared schema, middleware và constraint ở DB.

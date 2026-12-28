@@ -1,4 +1,4 @@
-# core_infra_ai (`v1.1.0`)
+# core_infra_ai (`v1.1.2`)
 
 Bộ khung hạ tầng AI tái sử dụng (Core AI Infrastructure Framework) dành cho các dự án Vibe Coding, ưu tiên chuẩn mở (`AGENTS.md`, `SKILL.md`, Lifecycle Hooks, MCP) và Antigravity.
 

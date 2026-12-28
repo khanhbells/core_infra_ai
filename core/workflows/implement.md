@@ -17,7 +17,7 @@
 1. **Shared contract / schema trước** (types, Zod validation, constants).
 2. **Domain / Backend logic + DB** (tuân thủ mọi ràng buộc trong `AGENTS.md`: tiền tệ, snapshot, transaction/index, auth/validation ở server, cô lập giữa các domain module).
 3. **Frontend / UI** (nếu thuộc phạm vi spec — giữ Page mỏng, tách modal/form/hook/pure helper).
-4. **Kỷ luật Maintainability:** Không tạo God File (> 500 dòng) hay hàm phức tạp rối rắm; nếu file cũ đã vượt trần, tách phần mới ra sub-module/sub-component sạch.
+4. **Kỷ luật Maintainability & Detailed English Comments:** Không tạo God File (> 500 SLOC) hay hàm phức tạp rối rắm; nếu file cũ đã vượt trần, tách phần mới ra sub-module/sub-component sạch. Bắt buộc viết **comment tiếng Anh chi tiết theo luồng & ý đồ** theo `docs/patterns.md` mục 5 (Structured Module Header có `Flow`/`Invariants`, JSDoc cụ thể, giải thích state/ref/derived values, chia `// Step 1..N` giải thích WHY/FLOW trong mọi hàm/handler/effect > ~12 dòng, đánh dấu khối JSX — cấm viết 1 dòng chung chung hoặc lặp cú pháp).
 5. **Quy tắc dừng khi gặp mơ hồ:** Nếu trong lúc code phát hiện lỗ hổng hoặc mâu thuẫn trong Spec → **dừng lại hỏi người dùng**, không tự ý đổi nghiệp vụ.
 
 ### Bước 3 — Viết test gắn với `AC-1..AC-n`
